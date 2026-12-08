@@ -6,7 +6,8 @@
     <script>
       ;(function () {
         var q = new URLSearchParams(location.search).get('theme')
-        var t = q === 'aurora' || q === 'gilded' ? q : location.hostname.indexOf('aurora') > -1 ? 'aurora' : 'gilded'
+        var h = location.hostname
+        var t = q === 'aurora' || q === 'gilded' || q === 'gradient' ? q : h.indexOf('aurora') > -1 ? 'aurora' : h.indexOf('gradient') > -1 ? 'gradient' : 'gilded'
         document.documentElement.setAttribute('data-theme', t)
       })()
     </script>
@@ -96,6 +97,16 @@
         --bg: #04050d;
         --ink: #eef1ff;
         --dim: #8a90b5;
+      }
+      [data-theme='gradient'] #boot {
+        --a: #e3a456;
+        --hi: #ffd79a;
+        --bg: #08070d;
+        background:
+          radial-gradient(ellipse 70% 55% at 20% 20%, rgba(227, 164, 86, 0.28), transparent 70%),
+          radial-gradient(ellipse 60% 50% at 85% 80%, rgba(208, 122, 192, 0.22), transparent 70%),
+          radial-gradient(ellipse 60% 60% at 60% 30%, rgba(76, 60, 160, 0.22), transparent 70%),
+          #08070d;
       }
       #boot::before {
         content: '';

@@ -2,7 +2,7 @@
    Epic Luminaries — design tokens (two editions, one system)
    ================================================================= */
 :root,
-:root[data-theme='gilded'] {
+:root:not([data-theme='aurora']) {
   color-scheme: dark;
   --bg: #05050a;
   --bg-2: #0b0a10;
@@ -3049,7 +3049,7 @@ main,
 /* =================================================================
    Gilded edition only: full-width stats band + interactive footer
    ================================================================= */
-:root[data-theme='gilded'] .values {
+:root:not([data-theme='aurora']) .values {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   border-top: 1px solid var(--line);
@@ -3058,28 +3058,28 @@ main,
     radial-gradient(ellipse 50% 120% at 50% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
     color-mix(in srgb, var(--bg-2) 78%, transparent);
 }
-:root[data-theme='gilded'] .marquee {
+:root:not([data-theme='aurora']) .marquee {
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-:root[data-theme='gilded'] .marquee-track span {
+:root:not([data-theme='aurora']) .marquee-track span {
   gap: 40px;
   padding: 26px 0 26px 40px;
   font-size: clamp(1.05rem, 1.3vw, 1.3rem);
 }
-:root[data-theme='gilded'] .values-grid {
+:root:not([data-theme='aurora']) .values-grid {
   max-width: 1480px;
   padding: 0 clamp(18px, 4vw, 56px);
 }
-:root[data-theme='gilded'] .values-grid > div {
+:root:not([data-theme='aurora']) .values-grid > div {
   position: relative;
   padding: clamp(36px, 4vw, 56px) clamp(22px, 3vw, 44px);
   transition: background-color 0.4s;
 }
-:root[data-theme='gilded'] .values-grid > div:first-child {
+:root:not([data-theme='aurora']) .values-grid > div:first-child {
   padding-left: clamp(22px, 3vw, 44px);
   border-left: 0;
 }
-:root[data-theme='gilded'] .values-grid > div::after {
+:root:not([data-theme='aurora']) .values-grid > div::after {
   content: '';
   position: absolute;
   left: clamp(22px, 3vw, 44px);
@@ -3091,16 +3091,16 @@ main,
   transform-origin: left;
   transition: transform 0.6s var(--ease);
 }
-:root[data-theme='gilded'] .values-grid > div:hover {
+:root:not([data-theme='aurora']) .values-grid > div:hover {
   background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
-:root[data-theme='gilded'] .values-grid > div:hover::after {
+:root:not([data-theme='aurora']) .values-grid > div:hover::after {
   transform: scaleX(1);
 }
-:root[data-theme='gilded'] .values-grid dt {
+:root:not([data-theme='aurora']) .values-grid dt {
   font-size: clamp(2.6rem, 4.2vw, 4.2rem);
 }
-:root[data-theme='gilded'] .values-grid dd {
+:root:not([data-theme='aurora']) .values-grid dd {
   margin-top: 12px;
   font-size: clamp(0.95rem, 1.05vw, 1.08rem);
   max-width: 22ch;
@@ -3390,7 +3390,7 @@ main,
   .gfoot-cols {
     text-align: left;
   }
-  :root[data-theme='gilded'] .values-grid > div:nth-child(3) {
+  :root:not([data-theme='aurora']) .values-grid > div:nth-child(3) {
     padding-left: clamp(22px, 3vw, 44px);
   }
 }
@@ -3413,4 +3413,165 @@ main,
   .gfoot-sat img {
     animation: none;
   }
+}
+
+/* =================================================================
+   Gradient edition: Gilded content on a living gradient (no starfield)
+   ================================================================= */
+:root[data-theme='gradient'] {
+  --bg: #08070d;
+  --bg-2: #0f0b16;
+  --surface: rgba(18, 13, 26, 0.46);
+  --surface-solid: #140f1d;
+  --line: rgba(255, 215, 160, 0.14);
+  --line-2: rgba(255, 215, 160, 0.32);
+  --accent: #e3a456;
+  --accent-hi: #ffd79a;
+  --accent-deep: #9a5a2a;
+  --accent-2: #d07ac0;
+  --text: #fbf4ea;
+  --text-2: #ddcfbf;
+  --muted: #ad9e8e;
+  --on-accent: #1d1207;
+  --btn: linear-gradient(115deg, #ffe4ad 0%, #e8aa5c 48%, #d27d8f 100%);
+  --btn-edge: rgba(255, 240, 214, 0.75);
+  --glow: rgba(232, 170, 92, 0.45);
+  --brand-ink: #ffd79a;
+  --nebula: none;
+}
+
+/* the living gradient */
+.gfield {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 120%, #1a0f22 0%, transparent 60%),
+    linear-gradient(170deg, #0a0812 0%, #08070d 45%, #0b0914 100%);
+}
+.gf {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  opacity: 0.9;
+  will-change: transform;
+}
+.gf-1 {
+  left: -18vmax;
+  top: -24vmax;
+  background: radial-gradient(circle, rgba(232, 168, 88, 0.62) 0%, rgba(232, 168, 88, 0.22) 40%, transparent 70%);
+  animation: gf-drift-a 38s ease-in-out infinite alternate;
+}
+.gf-2 {
+  right: -24vmax;
+  top: 6vmax;
+  background: radial-gradient(circle, rgba(214, 112, 170, 0.5) 0%, rgba(214, 112, 170, 0.18) 42%, transparent 70%);
+  animation: gf-drift-b 46s ease-in-out infinite alternate;
+}
+.gf-3 {
+  left: 18vmax;
+  bottom: -40vmax;
+  background: radial-gradient(circle, rgba(96, 74, 210, 0.55) 0%, rgba(96, 74, 210, 0.18) 42%, transparent 70%);
+  animation: gf-drift-c 52s ease-in-out infinite alternate;
+}
+.gf-4 {
+  left: 40vmax;
+  top: -30vmax;
+  width: 50vmax;
+  height: 50vmax;
+  background: radial-gradient(circle, rgba(255, 200, 128, 0.38) 0%, transparent 66%);
+  animation: gf-drift-b 34s ease-in-out infinite alternate-reverse;
+}
+.gf-5 {
+  left: -20vmax;
+  bottom: -30vmax;
+  width: 56vmax;
+  height: 56vmax;
+  background: radial-gradient(circle, rgba(170, 64, 100, 0.48) 0%, transparent 68%);
+  animation: gf-drift-a 44s ease-in-out infinite alternate-reverse;
+}
+/* a faint grid of light keeps the "instrument" feel without stars */
+.gf-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 40%, transparent 50%, rgba(8, 7, 13, 0.4) 100%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 215, 160, 0.018) 3px 4px);
+}
+@keyframes gf-drift-a {
+  to {
+    transform: translate3d(18vmax, 14vmax, 0) scale(1.15);
+  }
+}
+@keyframes gf-drift-b {
+  to {
+    transform: translate3d(-16vmax, 18vmax, 0) scale(0.9);
+  }
+}
+@keyframes gf-drift-c {
+  to {
+    transform: translate3d(12vmax, -20vmax, 0) scale(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gf {
+    animation: none;
+  }
+}
+
+/* elements tuned for the gradient: glass that lets the light through */
+[data-theme='gradient'] .grain {
+  display: none;
+}
+[data-theme='gradient'] .nav.is-scrolled {
+  background: rgba(10, 8, 16, 0.62);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+}
+[data-theme='gradient'] .panel,
+[data-theme='gradient'] .cap,
+[data-theme='gradient'] .plan,
+[data-theme='gradient'] .hero-console,
+[data-theme='gradient'] .demo-stage,
+[data-theme='gradient'] .flow2-stage {
+  background: linear-gradient(160deg, rgba(255, 225, 180, 0.07), rgba(255, 225, 180, 0.015) 45%, rgba(10, 8, 16, 0.28));
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  border-color: rgba(255, 225, 180, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 206, 0.12),
+    0 30px 80px -50px rgba(0, 0, 0, 0.8);
+}
+[data-theme='gradient'] .plan.is-popular {
+  background:
+    linear-gradient(rgba(20, 15, 29, 0.72), rgba(20, 15, 29, 0.72)) padding-box,
+    conic-gradient(from var(--beam, 0deg), var(--line) 0deg, var(--accent-hi) 40deg, #d27d8f 70deg, var(--line) 110deg, var(--line) 360deg) border-box;
+}
+[data-theme='gradient'] .demo-stage::before,
+[data-theme='gradient'] .flow2-stage::before {
+  opacity: 0.5;
+}
+[data-theme='gradient'] .values {
+  background: rgba(10, 8, 16, 0.32);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+[data-theme='gradient'] .gfoot {
+  background: linear-gradient(180deg, rgba(8, 7, 13, 0) 0%, rgba(8, 7, 13, 0.55) 40%, rgba(8, 7, 13, 0.85) 100%);
+}
+[data-theme='gradient'] .holo-card,
+[data-theme='gradient'] .chip,
+[data-theme='gradient'] .q-chip,
+[data-theme='gradient'] .state-btn,
+[data-theme='gradient'] .billing {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+[data-theme='gradient'] .hero .display em .rv-word {
+  background: linear-gradient(100deg, #ffe4ad, #f0b66a 45%, #e59aa6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

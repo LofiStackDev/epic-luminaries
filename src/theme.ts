@@ -1,17 +1,21 @@
 /**
- * Two art directions share one codebase:
+ * Three art directions share one codebase:
  *  - "gilded": the brand's gold leaf on midnight (epic-luminaries.vercel.app)
  *  - "aurora": electric blue and violet on deep navy (epic-luminaries-aurora.vercel.app)
+ *  - "gradient": Gilded, set on a slow living gradient instead of a starfield (epic-luminaries-gradient.vercel.app)
  * The theme comes from ?theme=, else the hostname. index.html sets
  * data-theme before first paint so there is no flash.
  */
-export type Theme = 'gilded' | 'aurora'
+export type Theme = 'gilded' | 'aurora' | 'gradient'
 
 export function detectTheme(): Theme {
   if (typeof window === 'undefined') return 'gilded'
   const q = new URLSearchParams(window.location.search).get('theme')
-  if (q === 'aurora' || q === 'gilded') return q
-  return window.location.hostname.includes('aurora') ? 'aurora' : 'gilded'
+  if (q === 'aurora' || q === 'gilded' || q === 'gradient') return q
+  const host = window.location.hostname
+  if (host.includes('aurora')) return 'aurora'
+  if (host.includes('gradient')) return 'gradient'
+  return 'gilded'
 }
 
 export const THEME: Theme = detectTheme()
@@ -37,5 +41,15 @@ export const GL = {
     accent: '#b46cff',
     particle: '#a9b8ff',
     bars: '#7fd6ff',
+  },
+  gradient: {
+    core: '#fff3dc',
+    hi: '#ffd79a',
+    mid: '#e3a456',
+    deep: '#3a1a22',
+    rim: '#f4b56a',
+    accent: '#d07ac0',
+    particle: '#ffdcaa',
+    bars: '#ffd79a',
   },
 }[THEME]

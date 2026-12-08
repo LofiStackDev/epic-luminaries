@@ -2,14 +2,15 @@
 
 Marketing site for [Epic Luminaries](https://epic-luminaries.asktechguy.com/): voice and text conversations with 45 AI luminaries (Tagore, Einstein, the Buddha, Rumi and more), built from each person's life, writings and era. A LofiStack product.
 
-Two art directions ship from this one codebase:
+Three art directions ship from this one codebase:
 
 | Edition | Live URL | Look |
 |---|---|---|
 | Gilded | https://epic-luminaries.vercel.app | Brand gold leaf on midnight, warm nebula gradient |
 | Aurora | https://epic-luminaries-aurora.vercel.app | Electric blue and violet on deep navy, cool nebula gradient |
+| Gradient | https://epic-luminaries-gradient.vercel.app | Gilded content on a slow living gradient (gold, rose, violet, indigo), no starfield |
 
-The edition is picked at runtime from the hostname (anything containing `aurora` gets Aurora), or forced with `?theme=aurora` / `?theme=gilded`. See [DESIGN.md](DESIGN.md) for the research, tokens and motion system.
+The edition is picked at runtime from the hostname (`aurora` or `gradient` in the host), or forced with `?theme=gilded` / `?theme=aurora` / `?theme=gradient`. See [DESIGN.md](DESIGN.md) for the research, tokens and motion system.
 
 ## What's inside
 
@@ -45,3 +46,4 @@ Both editions are Vercel projects connected to this repository's `main` branch, 
 
 - Project `epic-luminaries` serves the Gilded edition.
 - Project `epic-luminaries-aurora` serves the Aurora edition (its hostname switches the theme).
+- Project `epic-luminaries-gradient` serves the Gradient edition.

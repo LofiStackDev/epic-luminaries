@@ -11,6 +11,7 @@ import { FooterGilded } from './components/FooterGilded'
 import { THEME } from './theme'
 import { Capabilities, Conversation, Faq, FinalCall, Footer, Memorial, Nav, Pricing, Principles, Values } from './components/Sections'
 import { Starfield } from './components/Starfield'
+import { GradientField } from './components/GradientField'
 import { Reticle } from './components/fx'
 import { prefersReducedMotion, startLevelLoop, stopAll } from './voice'
 import { startBootMilestones } from './boot'
@@ -45,7 +46,8 @@ function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Starfield />
+      {THEME !== 'gradient' && <Starfield />}
+      {THEME === 'gradient' && <GradientField />}
       <div className="nebula" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <Reticle />
@@ -64,7 +66,7 @@ function App() {
         <Faq />
         <FinalCall />
       </main>
-      {THEME === 'gilded' ? <FooterGilded /> : <Footer />}
+      {THEME !== 'aurora' ? <FooterGilded /> : <Footer />}
     </>
   )
 }
