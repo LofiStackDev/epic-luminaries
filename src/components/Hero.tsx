@@ -75,7 +75,7 @@ export function Hero() {
             Voice calls with 45 luminaries
           </p>
           <h1 className="display">
-            History’s greatest minds, <em>in conversation with you.</em>
+            <span className="l1">History’s greatest minds,</span> <em>in conversation with you.</em>
           </h1>
           <p className="lede">
             Ask Tagore about courage, Einstein about wonder, Rumi about love. Each AI luminary is built from their own

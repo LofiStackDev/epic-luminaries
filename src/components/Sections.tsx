@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import {
   CAPABILITIES,
   CONVERSATION,
   FAQ,
-  FLOW,
   FOUNDING,
   LINKS,
   LOGO,
@@ -91,52 +90,6 @@ export function Values() {
           </div>
         ))}
       </dl>
-    </section>
-  )
-}
-
-/* ---------------- How it works ---------------- */
-const FLOW_ICONS = [
-  <path key="0" d="M12 3v11M8 10a4 4 0 0 0 8 0M6 11a6 6 0 0 0 12 0M12 17v4" />,
-  <path key="1" d="M3 12h3l2-5 3 10 3-13 3 11 2-3h2" />,
-  <path key="2" d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h5" />,
-  <path key="3" d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4" />,
-  <path key="4" d="M12 7v5l3 2M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" />,
-]
-export function Flow() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(-1)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 78%', 'end 55%'] })
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 })
-  useMotionValueEvent(scrollYProgress, 'change', (p) => setActive(Math.min(FLOW.length - 1, Math.floor(p * FLOW.length * 1.02) - (p <= 0 ? 1 : 0))))
-
-  return (
-    <section className="section flow" id="how">
-      <div className="section-head">
-        <p className="kicker mono">How it works</p>
-        <Decode text="From your question to their voice." />
-        <p>Every conversation moves through the same five steps, whether you speak or type.</p>
-      </div>
-      <div className="flow-track" ref={ref}>
-        <div className="flow-line" aria-hidden="true">
-          <motion.span className="flow-line-fill" style={{ scaleX: progress }} />
-          <span className="flow-pulse" />
-        </div>
-        <ol className="flow-steps">
-          {FLOW.map((s, i) => (
-            <li key={s.title} className={i <= active ? 'is-on' : ''}>
-              <span className="flow-node" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  {FLOW_ICONS[i]}
-                </svg>
-              </span>
-              <span className="mono flow-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
     </section>
   )
 }
