@@ -148,6 +148,7 @@ export function Pantheon() {
 
       <div
         className="ring-stage"
+        data-cursor="Drag"
         tabIndex={0}
         role="group"
         aria-roledescription="carousel"

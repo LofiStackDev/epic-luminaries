@@ -59,6 +59,7 @@ export function HearButton({
       type="button"
       className={className}
       aria-pressed={playing}
+      data-cursor={playing ? 'Stop' : 'Listen'}
       onClick={() => (playing ? stopAll() : speak(voiceKey, text, lum.tts))}
     >
       <PlayIcon playing={playing} />

@@ -109,41 +109,82 @@ export function Tilt({ children, max = 7, className, style }: { children: ReactN
   )
 }
 
-/** HUD reticle that trails the pointer on desktop and locks onto interactive elements. */
+/**
+ * Custom cursor (desktop, fine pointers only): a precise dot that tracks the
+ * pointer exactly, and an astrolabe ring that follows with inertia. The ring
+ * expands over interactive elements and shows a context label from the
+ * nearest [data-cursor] attribute (e.g. "Drag" on the 3D ring).
+ */
 export function Reticle() {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current
-    if (!el || prefersReducedMotion() || !matchMedia('(pointer: fine)').matches) return
-    document.documentElement.classList.add('has-reticle')
+    if (!el || !matchMedia('(pointer: fine)').matches) return
+    const ring = el.querySelector<HTMLElement>('.cursor-ring')!
+    const dot = el.querySelector<HTMLElement>('.cursor-dot')!
+    const label = el.querySelector<HTMLElement>('.cursor-label')!
+    const still = prefersReducedMotion()
+    document.documentElement.classList.add('has-cursor')
     let x = -100
     let y = -100
     let tx = -100
     let ty = -100
     let raf = 0
+    let shown = ''
     const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
       tx = e.clientX
       ty = e.clientY
-      const hit = (e.target as Element).closest?.('a, button, summary, [role="tab"]')
-      el.classList.toggle('is-lock', !!hit)
+      dot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`
+      el.classList.remove('is-out')
+      const target = e.target as Element
+      const tagged = target.closest?.('[data-cursor]') as HTMLElement | null
+      const hit = target.closest?.('a, button, summary, [role="tab"], [data-cursor]')
+      const text = tagged?.dataset.cursor ?? ''
+      el.classList.toggle('is-hover', !!hit)
+      el.classList.toggle('has-label', !!text)
+      if (text !== shown) {
+        shown = text
+        label.textContent = text
+      }
+    }
+    const down = () => el.classList.add('is-down')
+    const up = () => el.classList.remove('is-down')
+    const out = (e: PointerEvent) => {
+      if (!e.relatedTarget) el.classList.add('is-out')
     }
     const tick = () => {
-      x += (tx - x) * 0.22
-      y += (ty - y) * 0.22
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`
+      const k = still ? 1 : 0.2
+      x += (tx - x) * k
+      y += (ty - y) * k
+      ring.style.transform = `translate3d(${x}px, ${y}px, 0)`
       raf = requestAnimationFrame(tick)
     }
     window.addEventListener('pointermove', move, { passive: true })
+    window.addEventListener('pointerdown', down)
+    window.addEventListener('pointerup', up)
+    document.addEventListener('pointerout', out)
     raf = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', move)
-      document.documentElement.classList.remove('has-reticle')
+      window.removeEventListener('pointerdown', down)
+      window.removeEventListener('pointerup', up)
+      document.removeEventListener('pointerout', out)
+      document.documentElement.classList.remove('has-cursor')
     }
   }, [])
   return (
-    <div ref={ref} className="reticle" aria-hidden="true">
-      <span />
+    <div ref={ref} className="cursor is-out" aria-hidden="true">
+      <div className="cursor-ring">
+        <svg viewBox="0 0 64 64" className="cursor-astro">
+          <circle cx="32" cy="32" r="22" className="c-orbit" />
+          <circle cx="32" cy="32" r="22" className="c-arc" />
+          <path d="M32 4v7M32 53v7M4 32h7M53 32h7" className="c-ticks" />
+        </svg>
+        <span className="cursor-label" />
+      </div>
+      <div className="cursor-dot" />
     </div>
   )
 }

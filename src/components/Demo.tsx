@@ -138,7 +138,7 @@ export function Demo() {
           <p className="console-label">Ask {shortName(lum)}</p>
           <div className="q-chips">
             {DEMO_QUESTIONS.map((text, i) => (
-              <button key={text} type="button" className={`q-chip ${asked && q === i ? 'is-on' : ''}`} onClick={() => ask(i)}>
+              <button key={text} type="button" data-cursor="Ask" className={`q-chip ${asked && q === i ? 'is-on' : ''}`} onClick={() => ask(i)}>
                 {text}
               </button>
             ))}

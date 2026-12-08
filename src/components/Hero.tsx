@@ -138,7 +138,7 @@ export function Hero() {
               )}
             </AnimatePresence>
           </div>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={playSample} aria-pressed={busy}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={playSample} aria-pressed={busy} data-cursor={busy ? 'Stop' : 'Play'}>
             <PlayIcon playing={busy} />
             {busy ? 'End sample' : 'Play a sample call'}
           </button>
