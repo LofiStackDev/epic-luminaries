@@ -3110,8 +3110,8 @@ main,
 .gfoot {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid var(--line);
   background:
+    radial-gradient(ellipse 45% 90px at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 100%),
     radial-gradient(ellipse 70% 60% at 20% 30%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
     linear-gradient(180deg, color-mix(in srgb, var(--bg) 60%, transparent), var(--bg) 70%);
 }
@@ -3574,4 +3574,66 @@ main,
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* glowing gold edge along the top of the footer */
+.gfoot::before,
+.gfoot::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 1;
+}
+.gfoot::before {
+  background: linear-gradient(90deg, transparent 0%, var(--accent-deep) 12%, var(--accent) 32%, var(--accent-hi) 50%, var(--accent) 68%, var(--accent-deep) 88%, transparent 100%);
+  height: 1.5px;
+  box-shadow:
+    0 0 10px 0 color-mix(in srgb, var(--accent-hi) 85%, transparent),
+    0 0 28px 3px var(--glow),
+    0 0 80px 10px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+/* a slow shimmer of light travelling along the line */
+.gfoot::after {
+  height: 3px;
+  top: -1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 220, 0.95), transparent);
+  background-size: 22% 100%;
+  background-repeat: no-repeat;
+  filter: blur(1px);
+  animation: gfoot-shimmer 6s ease-in-out infinite;
+}
+@keyframes gfoot-shimmer {
+  0% {
+    background-position: -30% 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 130% 0;
+    opacity: 0;
+  }
+}
+/* inner dividers pick up a softer gold */
+.gfoot-cols,
+.gfoot-base {
+  border-top-color: transparent;
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent) 30%, color-mix(in srgb, var(--accent) 45%, transparent) 70%, transparent);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: top;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gfoot::after {
+    animation: none;
+    opacity: 0;
+  }
 }
