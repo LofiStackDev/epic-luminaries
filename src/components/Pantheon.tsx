@@ -1,16 +1,26 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { FILTERS, LUMINARIES, META, portrait, shortName, type Category } from '../data'
+import { FILTERS, LINKS, LUMINARIES, META, portrait, shortName, type FilterKey, type Luminary } from '../data'
+import { ROSTER, type RosterEntry } from '../roster'
 import { prefersReducedMotion, stopAll, useVoice } from '../voice'
 import { Decode } from './fx'
 import { Caption, HearButton } from './Voice'
 import { Wave } from './Wave'
 
 const mod = (a: number, n: number) => ((a % n) + n) % n
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-')
+
+type Card = RosterEntry & { id: string; lum?: Luminary }
+const CARDS: Card[] = ROSTER.map((r) => {
+  const lum = LUMINARIES.find((l) => l.name === r.name)
+  return { ...r, id: lum?.id ?? slug(r.name), lum }
+})
+const FEATURED: Card[] = LUMINARIES.map((l) => CARDS.find((c) => c.lum === l)!)
+const CAT_LABEL: Record<string, string> = { spiritual: 'Spiritual', science: 'Science', arts: 'Arts', leadership: 'Leadership' }
 
 export function Pantheon() {
-  const [filter, setFilter] = useState<'featured' | Category>('featured')
-  const list = useMemo(() => (filter === 'featured' ? LUMINARIES : LUMINARIES.filter((l) => l.cats.includes(filter))), [filter])
+  const [filter, setFilter] = useState<FilterKey>('featured')
+  const list = useMemo(() => (filter === 'featured' ? FEATURED : filter === 'all' ? CARDS : CARDS.filter((c) => c.cats.includes(filter))), [filter])
   const n = list.length
   const wrap = n >= 7
   const [active, setActive] = useState(0)
@@ -54,15 +64,19 @@ export function Pantheon() {
     const still = prefersReducedMotion()
     let raf = 0
     let shown = -1
+    let last = performance.now()
     const frame = (t: number) => {
       raf = requestAnimationFrame(frame)
+      const dt = Math.min(0.1, (t - last) / 1000)
+      last = t
       if (!drag.current) {
         // drift to the next mind when nobody is steering and nothing is playing
         if (!still && wrap && t - lastInput.current > 5200 && document.querySelector('.pantheon:hover') === null) {
           lastInput.current = t
           if (pos.current === target.current || Math.abs(pos.current - target.current) < 0.01) target.current += 1
         }
-        pos.current += (target.current - pos.current) * (still ? 1 : 0.075)
+        // time-based easing: same feel at any frame rate
+        pos.current += (target.current - pos.current) * (still ? 1 : 1 - Math.exp(-dt * 4.6))
       }
       const p = pos.current
       if (ring.current) ring.current.style.transform = `translateZ(${-R}px) rotateY(${-p * step}deg)`
@@ -120,8 +134,8 @@ export function Pantheon() {
     }
   }
 
-  const lum = list[active] ?? list[0]
-  const key = `pan-${lum.id}`
+  const card = list[active] ?? list[0]
+  const key = `pan-${card.id}`
   const live = v.mode === 'speaking' && v.key === key
 
   return (
@@ -129,7 +143,7 @@ export function Pantheon() {
       <div className="section-head">
         <p className="kicker mono">The pantheon</p>
         <Decode text="Find the mind you need." />
-        <p>Saints, scientists, poets and leaders from across 2,500 years. Drag the ring or use your arrow keys, then press play to hear one speak.</p>
+        <p>All 45 saints, scientists, poets and leaders from across 2,500 years. Drag the ring or use your arrow keys, and filter by what you want to explore.</p>
       </div>
 
       <div className="filters" role="group" aria-label="Filter luminaries">
@@ -208,7 +222,7 @@ export function Pantheon() {
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={lum.id}
+          key={card.id}
           className="dossier panel"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -216,30 +230,47 @@ export function Pantheon() {
           transition={{ duration: 0.3 }}
         >
           <div className="dossier-id">
-            <p className="lum-name">{lum.name}</p>
-            <p className="epithet">{lum.epithet}</p>
-            <p className="mono dim">{META[lum.id].era}</p>
+            <p className="lum-name">{card.name}</p>
+            <p className="epithet">{card.epithet}</p>
+            {card.lum && <p className="mono dim">{META[card.lum.id].era}</p>}
           </div>
           <div className="dossier-quote">
-            <Caption text={`“${lum.quote}”`} voiceKey={key} />
-            <div className="dossier-play">
-              <HearButton lum={lum} text={lum.quote} voiceKey={key} label={`Hear ${shortName(lum)}`} className="btn btn-primary btn-sm" />
-              <Wave active={live} bars={20} className="wave-inline" />
-            </div>
+            {card.lum ? (
+              <>
+                <Caption text={`“${card.lum.quote}”`} voiceKey={key} />
+                <div className="dossier-play">
+                  <HearButton lum={card.lum} text={card.lum.quote} voiceKey={key} label={`Hear ${shortName(card.lum)}`} className="btn btn-primary btn-sm" />
+                  <Wave active={live} bars={20} className="wave-inline" />
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="caption">Put your own questions to {card.name}, by voice or text.</p>
+                <div className="dossier-play">
+                  <a href={LINKS.app} className="btn btn-primary btn-sm">
+                    Start a conversation
+                  </a>
+                </div>
+              </>
+            )}
           </div>
           <dl className="dossier-facts">
             <div>
-              <dt className="mono">Voice</dt>
-              <dd>{lum.voice}</dd>
+              <dt className="mono">Plan</dt>
+              <dd>{card.tier === 'Premium' ? 'Premium luminary' : 'Free to talk with'}</dd>
             </div>
-            <div>
-              <dt className="mono">Known for</dt>
-              <dd>{META[lum.id].corpus}</dd>
-            </div>
-            <div>
-              <dt className="mono">Speaks</dt>
-              <dd>{lum.speaks.join(', ')}</dd>
-            </div>
+            {card.cats.length > 0 && (
+              <div>
+                <dt className="mono">Category</dt>
+                <dd>{card.cats.map((c) => CAT_LABEL[c]).join(', ')}</dd>
+              </div>
+            )}
+            {card.lum && (
+              <div>
+                <dt className="mono">Known for</dt>
+                <dd>{META[card.lum.id].corpus}</dd>
+              </div>
+            )}
           </dl>
         </motion.div>
       </AnimatePresence>

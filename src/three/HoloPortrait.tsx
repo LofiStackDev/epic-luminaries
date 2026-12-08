@@ -1,6 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 import { portrait } from '../data'
+import { GL, THEME } from '../theme'
 import { prefersReducedMotion, signal, voiceState } from '../voice'
 
 /*
@@ -18,9 +19,10 @@ const HEAD = 3.3 // world-units tall
 type Cloud = { pos: Float32Array; col: Float32Array }
 const cache = new Map<string, Promise<Cloud>>()
 
-const GOLD = new THREE.Color('#d4a84b')
-const GOLD_HI = new THREE.Color('#f6dc98')
-const UMBER = new THREE.Color('#5a3a0c')
+// palette follows the active edition (gold for Gilded, blue/violet for Aurora)
+const GOLD = new THREE.Color(GL.mid)
+const GOLD_HI = new THREE.Color(GL.hi)
+const UMBER = new THREE.Color(GL.deep).lerp(new THREE.Color(GL.mid), 0.35)
 
 function sample(img: string): Promise<Cloud> {
   if (cache.has(img)) return cache.get(img)!
@@ -70,7 +72,8 @@ function sample(img: string): Promise<Cloud> {
       pos[k * 3 + 2] = (lum - 0.45) * 0.75 + (Math.random() - 0.5) * 0.04
       if (lum > 0.62) tmp.copy(GOLD).lerp(GOLD_HI, (lum - 0.62) / 0.38)
       else tmp.copy(UMBER).lerp(GOLD, lum / 0.62)
-      const b = 0.35 + lum * 0.85
+      // cool hues read darker than gold under additive blending, so lift Aurora a little
+      const b = (0.35 + lum * 0.85) * (THEME === 'aurora' ? 1.4 : 1)
       col[k * 3] = tmp.r * b
       col[k * 3 + 1] = tmp.g * b
       col[k * 3 + 2] = tmp.b * b

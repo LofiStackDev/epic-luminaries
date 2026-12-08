@@ -32,7 +32,7 @@ export const LUMINARIES: Luminary[] = [
     epithet: 'Biswa Kobi, the World Poet',
     quote: "You can't cross the sea merely by standing and staring at the water.",
     img: 'v1773431188/tagore_vraa80',
-    cats: ['arts', 'spiritual'],
+    cats: ['spiritual', 'arts'],
     tier: 'Free',
     voice: 'Unhurried and lyrical, Bengali-inflected English',
     provenance: 'archival',
@@ -88,7 +88,7 @@ export const LUMINARIES: Luminary[] = [
     epithet: 'Spiritual ambassador of India',
     quote: 'Arise, awake, and stop not till the goal is reached.',
     img: 'v1773431190/vivekananda_buwgxk',
-    cats: ['spiritual', 'leadership'],
+    cats: ['spiritual'],
     tier: 'Free',
     voice: 'Commanding, direct and oratorical',
     provenance: 'imagined',
@@ -130,7 +130,7 @@ export const LUMINARIES: Luminary[] = [
     epithet: 'Philosopher king',
     quote: 'You have power over your mind, not outside events.',
     img: 'v1773431166/aurelius_wrsqps',
-    cats: ['leadership'],
+    cats: ['spiritual', 'leadership'],
     tier: 'Free',
     voice: 'Measured, stoic and self-questioning',
     provenance: 'imagined',
@@ -158,7 +158,7 @@ export const LUMINARIES: Luminary[] = [
     epithet: 'Bidrohi Kobi, the Rebel Poet',
     quote: 'I am the unutterable grief of the oppressed, I am the burning sighs of the deprived.',
     img: 'v1773431180/nazrul_sqm8nx',
-    cats: ['arts', 'leadership'],
+    cats: ['arts'],
     tier: 'Free',
     voice: 'Fiery, musical and defiant',
     provenance: 'archival',
@@ -186,7 +186,7 @@ export const LUMINARIES: Luminary[] = [
     epithet: 'Makhdum-ul-Mulk',
     quote: 'Serve humanity, for service to creation is service to the Creator.',
     img: 'v1773431186/shahjalal_ufnjlt',
-    cats: ['spiritual', 'leadership'],
+    cats: ['spiritual'],
     tier: 'Free',
     voice: 'Calm, devout and hospitable',
     provenance: 'imagined',
@@ -227,12 +227,14 @@ export const shortName = (l: Luminary) => SHORT[l.id] ?? l.name.split(' ').at(-1
 /** Order around the hero astrolabe. */
 export const RING = ['tagore', 'einstein', 'buddha', 'rumi', 'curie', 'vivekananda', 'teresa', 'aurelius']
 
-export const FILTERS: { key: 'featured' | Category; label: string }[] = [
+export type FilterKey = 'featured' | 'all' | Category
+export const FILTERS: { key: FilterKey; label: string }[] = [
   { key: 'featured', label: 'Featured' },
   { key: 'spiritual', label: 'Spiritual' },
   { key: 'science', label: 'Science' },
   { key: 'arts', label: 'Arts' },
   { key: 'leadership', label: 'Leadership' },
+  { key: 'all', label: 'All 45' },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -299,7 +301,7 @@ export const CAPABILITIES = [
   {
     key: 'voice',
     title: 'Voice calls with luminaries',
-    body: 'Talk out loud and hear them answer. 30 minutes a month on Scholar, 120 minutes on Sage.',
+    body: 'Talk out loud and hear them answer. Voice calls come with Scholar (30 min) and Sage (120 min).',
   },
   {
     key: 'text',
@@ -437,7 +439,7 @@ export const FAQ = [
   },
   {
     q: 'Can I talk to them out loud?',
-    a: 'Yes. Voice calls with Luminaries come with the Scholar plan (30 minutes) and the Sage plan (120 minutes). Every plan includes text conversations.',
+    a: 'Yes. Voice calls with Luminaries come with the Scholar plan (30 min) and the Sage plan (120 min). Every plan includes text conversations.',
   },
   {
     q: 'How do memorials work, and who can see them?',

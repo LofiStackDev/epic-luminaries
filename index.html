@@ -11,7 +11,7 @@
       })()
     </script>
     <title>Epic Luminaries | Voice conversations with history’s greatest minds</title>
-    <meta name="description" content="Talk with 45 of history's greatest minds, by voice or text. Tagore, Einstein, the Buddha, Rumi and more answer from their own life, writings and era. Free to start." />
+    <meta name="description" content="Talk with 45 of history's greatest minds by voice or text. Tagore, Einstein, the Buddha and Rumi answer from their own life and writings. Free to start." />
     <link rel="canonical" href="https://epic-luminaries.vercel.app/" />
     <meta name="theme-color" content="#05050a" />
     <meta property="og:type" content="website" />
@@ -20,7 +20,12 @@
     <meta property="og:description" content="Voice and text conversations with 45 AI luminaries, built from their own life, writings and era. Free to start." />
     <meta property="og:url" content="https://epic-luminaries.vercel.app/" />
     <meta property="og:image" content="https://res.cloudinary.com/dqomhqbxu/image/upload/w_1200,h_630,c_fill,g_face,f_auto,q_auto/v1773431188/tagore_vraa80.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rabindranath Tagore, one of the 45 Epic Luminaries" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Epic Luminaries | History’s greatest minds, in conversation with you" />
+    <meta name="twitter:description" content="Voice and text conversations with 45 AI luminaries, built from their own life, writings and era. Free to start." />
     <link rel="icon" href="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +60,15 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Server-visible content for crawlers; React replaces it on load. -->
+      <main style="max-width: 720px; margin: 0 auto; padding: 120px 24px; color: #f5f0e6; font-family: 'Space Grotesk', Arial, sans-serif">
+        <h1>History’s greatest minds, in conversation with you.</h1>
+        <p>Talk with 45 AI luminaries, including Rabindranath Tagore, Albert Einstein, the Buddha, Rumi and Marie Curie, by voice or text. Each one is built from their own life, writings and era.</p>
+        <p>Free forever on Explorer: 5 AI conversations a month, no credit card. Seeker $4.99, Scholar $14.99 with voice calls, Sage $29.99.</p>
+        <p><a href="https://epic-luminaries.asktechguy.com/" style="color: #f0d48a">Start a free conversation</a></p>
+      </main>
+    </div>
     <noscript>Epic Luminaries: voice and text conversations with 45 of history’s greatest minds. Enable JavaScript to see the interactive site.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

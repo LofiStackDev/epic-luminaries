@@ -441,7 +441,7 @@ export function Pricing() {
       <ul className="plans">
         {PLANS.map((p) => (
           <li key={p.name} className={`plan ${p.popular ? 'is-popular' : ''}`}>
-            {p.popular && <span className="plan-flag">Most popular</span>}
+            {p.popular && <span className="plan-flag">Voice starts here</span>}
             <h3>{p.name}</h3>
             <p className="plan-blurb">{p.blurb}</p>
             <p className="plan-price">
