@@ -3419,24 +3419,24 @@ main,
    Gradient edition: Gilded content on a living gradient (no starfield)
    ================================================================= */
 :root[data-theme='gradient'] {
-  --bg: #08070d;
-  --bg-2: #0f0b16;
-  --surface: rgba(18, 13, 26, 0.46);
-  --surface-solid: #140f1d;
+  --bg: #060504;
+  --bg-2: #0d0a06;
+  --surface: rgba(16, 12, 6, 0.5);
+  --surface-solid: #110d07;
   --line: rgba(255, 215, 160, 0.14);
   --line-2: rgba(255, 215, 160, 0.32);
-  --accent: #e3a456;
-  --accent-hi: #ffd79a;
-  --accent-deep: #9a5a2a;
-  --accent-2: #d07ac0;
-  --text: #fbf4ea;
+  --accent: #d4a84b;
+  --accent-hi: #f0d48a;
+  --accent-deep: #8a6a22;
+  --accent-2: #b8862b;
+  --text: #f7f0e4;
   --text-2: #ddcfbf;
   --muted: #ad9e8e;
   --on-accent: #1d1207;
-  --btn: linear-gradient(115deg, #ffe4ad 0%, #e8aa5c 48%, #d27d8f 100%);
+  --btn: linear-gradient(180deg, #f8e4ab 0%, #e0b65c 42%, #b8862b 100%);
   --btn-edge: rgba(255, 240, 214, 0.75);
-  --glow: rgba(232, 170, 92, 0.45);
-  --brand-ink: #ffd79a;
+  --glow: rgba(212, 168, 75, 0.45);
+  --brand-ink: #f0d48a;
   --nebula: none;
 }
 
@@ -3447,33 +3447,33 @@ main,
   z-index: -3;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 120% 80% at 50% 120%, #1a0f22 0%, transparent 60%),
-    linear-gradient(170deg, #0a0812 0%, #08070d 45%, #0b0914 100%);
+    radial-gradient(ellipse 120% 80% at 50% 120%, #1c1307 0%, transparent 60%),
+    linear-gradient(170deg, #070604 0%, #050403 50%, #0a0805 100%);
 }
 .gf {
   position: absolute;
   width: 70vmax;
   height: 70vmax;
   border-radius: 50%;
-  opacity: 0.9;
+  opacity: 0.75;
   will-change: transform;
 }
 .gf-1 {
   left: -18vmax;
   top: -24vmax;
-  background: radial-gradient(circle, rgba(232, 168, 88, 0.62) 0%, rgba(232, 168, 88, 0.22) 40%, transparent 70%);
+  background: radial-gradient(circle, rgba(212, 168, 75, 0.42) 0%, rgba(212, 168, 75, 0.14) 40%, transparent 70%);
   animation: gf-drift-a 38s ease-in-out infinite alternate;
 }
 .gf-2 {
   right: -24vmax;
   top: 6vmax;
-  background: radial-gradient(circle, rgba(214, 112, 170, 0.5) 0%, rgba(214, 112, 170, 0.18) 42%, transparent 70%);
+  background: radial-gradient(circle, rgba(138, 106, 34, 0.45) 0%, rgba(138, 106, 34, 0.14) 42%, transparent 70%);
   animation: gf-drift-b 46s ease-in-out infinite alternate;
 }
 .gf-3 {
   left: 18vmax;
   bottom: -40vmax;
-  background: radial-gradient(circle, rgba(96, 74, 210, 0.55) 0%, rgba(96, 74, 210, 0.18) 42%, transparent 70%);
+  background: radial-gradient(circle, rgba(90, 58, 18, 0.55) 0%, rgba(90, 58, 18, 0.18) 42%, transparent 70%);
   animation: gf-drift-c 52s ease-in-out infinite alternate;
 }
 .gf-4 {
@@ -3481,7 +3481,7 @@ main,
   top: -30vmax;
   width: 50vmax;
   height: 50vmax;
-  background: radial-gradient(circle, rgba(255, 200, 128, 0.38) 0%, transparent 66%);
+  background: radial-gradient(circle, rgba(240, 212, 138, 0.2) 0%, transparent 66%);
   animation: gf-drift-b 34s ease-in-out infinite alternate-reverse;
 }
 .gf-5 {
@@ -3489,7 +3489,7 @@ main,
   bottom: -30vmax;
   width: 56vmax;
   height: 56vmax;
-  background: radial-gradient(circle, rgba(170, 64, 100, 0.48) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(184, 134, 43, 0.3) 0%, transparent 68%);
   animation: gf-drift-a 44s ease-in-out infinite alternate-reverse;
 }
 /* a faint grid of light keeps the "instrument" feel without stars */
@@ -3497,8 +3497,8 @@ main,
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 90% 80% at 50% 40%, transparent 50%, rgba(8, 7, 13, 0.4) 100%),
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 215, 160, 0.018) 3px 4px);
+    radial-gradient(ellipse 90% 80% at 50% 40%, transparent 45%, rgba(5, 4, 3, 0.6) 100%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(240, 212, 138, 0.016) 3px 4px);
 }
 @keyframes gf-drift-a {
   to {
@@ -3526,8 +3526,8 @@ main,
   display: none;
 }
 [data-theme='gradient'] .nav.is-scrolled {
-  background: rgba(10, 8, 16, 0.62);
-  backdrop-filter: blur(22px) saturate(1.4);
+  background: rgba(6, 5, 4, 0.7);
+  backdrop-filter: blur(22px) saturate(1.2);
   -webkit-backdrop-filter: blur(22px) saturate(1.4);
 }
 [data-theme='gradient'] .panel,
@@ -3536,30 +3536,30 @@ main,
 [data-theme='gradient'] .hero-console,
 [data-theme='gradient'] .demo-stage,
 [data-theme='gradient'] .flow2-stage {
-  background: linear-gradient(160deg, rgba(255, 225, 180, 0.07), rgba(255, 225, 180, 0.015) 45%, rgba(10, 8, 16, 0.28));
+  background: linear-gradient(160deg, rgba(240, 212, 138, 0.06), rgba(240, 212, 138, 0.012) 45%, rgba(6, 5, 4, 0.4));
   backdrop-filter: blur(20px) saturate(1.35);
   -webkit-backdrop-filter: blur(20px) saturate(1.35);
-  border-color: rgba(255, 225, 180, 0.14);
+  border-color: rgba(212, 168, 75, 0.16);
   box-shadow:
-    inset 0 1px 0 rgba(255, 236, 206, 0.12),
+    inset 0 1px 0 rgba(240, 212, 138, 0.1),
     0 30px 80px -50px rgba(0, 0, 0, 0.8);
 }
 [data-theme='gradient'] .plan.is-popular {
   background:
-    linear-gradient(rgba(20, 15, 29, 0.72), rgba(20, 15, 29, 0.72)) padding-box,
-    conic-gradient(from var(--beam, 0deg), var(--line) 0deg, var(--accent-hi) 40deg, #d27d8f 70deg, var(--line) 110deg, var(--line) 360deg) border-box;
+    linear-gradient(rgba(14, 11, 6, 0.78), rgba(14, 11, 6, 0.78)) padding-box,
+    conic-gradient(from var(--beam, 0deg), var(--line) 0deg, var(--accent-hi) 40deg, var(--accent) 70deg, var(--line) 110deg, var(--line) 360deg) border-box;
 }
 [data-theme='gradient'] .demo-stage::before,
 [data-theme='gradient'] .flow2-stage::before {
   opacity: 0.5;
 }
 [data-theme='gradient'] .values {
-  background: rgba(10, 8, 16, 0.32);
+  background: rgba(6, 5, 4, 0.4);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 [data-theme='gradient'] .gfoot {
-  background: linear-gradient(180deg, rgba(8, 7, 13, 0) 0%, rgba(8, 7, 13, 0.55) 40%, rgba(8, 7, 13, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(6, 5, 4, 0) 0%, rgba(6, 5, 4, 0.6) 40%, rgba(6, 5, 4, 0.9) 100%);
 }
 [data-theme='gradient'] .holo-card,
 [data-theme='gradient'] .chip,
@@ -3570,7 +3570,7 @@ main,
   -webkit-backdrop-filter: blur(10px);
 }
 [data-theme='gradient'] .hero .display em .rv-word {
-  background: linear-gradient(100deg, #ffe4ad, #f0b66a 45%, #e59aa6);
+  background: linear-gradient(100deg, #f8e4ab, #e0b65c 50%, #b8862b);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
