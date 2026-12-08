@@ -7,6 +7,8 @@ import { Demo } from './components/Demo'
 import { Hero } from './components/Hero'
 import { Pantheon } from './components/Pantheon'
 import { Flow } from './components/Flow'
+import { FooterGilded } from './components/FooterGilded'
+import { THEME } from './theme'
 import { Capabilities, Conversation, Faq, FinalCall, Footer, Memorial, Nav, Pricing, Principles, Values } from './components/Sections'
 import { Starfield } from './components/Starfield'
 import { Reticle } from './components/fx'
@@ -62,7 +64,7 @@ function App() {
         <Faq />
         <FinalCall />
       </main>
-      <Footer />
+      {THEME === 'gilded' ? <FooterGilded /> : <Footer />}
     </>
   )
 }
