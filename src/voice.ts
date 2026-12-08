@@ -7,7 +7,7 @@ import type { Tts } from './data'
  * orb and waveforms read every frame without re-rendering React.
  */
 
-export type Mode = 'idle' | 'speaking' | 'listening'
+export type Mode = 'idle' | 'listening' | 'thinking' | 'speaking'
 type State = { mode: Mode; key: string | null; word: number }
 
 let state: State = { mode: 'idle', key: null, word: -1 }
@@ -41,7 +41,11 @@ function loop(t: number) {
     target = 0.32 + 0.38 * pulse + 0.22 * wobble
     pulse *= 0.9
   } else if (state.mode === 'listening') {
-    target = Math.min(1, 0.12 + micLevel * 1.6)
+    // real mic level when available, otherwise a gentle simulated voice
+    const sim = simListen ? 0.18 + 0.22 * Math.abs(Math.sin(s * 5.1) * Math.sin(s * 2.3 + 0.7)) : 0
+    target = Math.min(1, 0.12 + micLevel * 1.6 + sim)
+  } else if (state.mode === 'thinking') {
+    target = 0.22 + 0.08 * Math.sin(s * 6)
   } else {
     target = 0.1 + 0.05 * Math.sin(s * 1.3)
   }
@@ -168,7 +172,26 @@ export async function listen(key: string) {
   return true
 }
 
+let simListen = false
+
+/** Listening without a microphone: the visuals behave as if someone is speaking. */
+export function simulateListening(key: string) {
+  stopAll()
+  simListen = true
+  set({ mode: 'listening', key, word: -1 })
+}
+
+/** The pause between a question and an answer. */
+export function think(key: string) {
+  stopAll()
+  set({ mode: 'thinking', key, word: -1 })
+}
+
+/** Snapshot for render loops that live outside React. */
+export const voiceState = () => state
+
 export function stopAll() {
+  simListen = false
   token++
   window.clearInterval(timer)
   synth?.cancel()

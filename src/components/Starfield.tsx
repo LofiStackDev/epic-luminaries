@@ -9,7 +9,8 @@ export function Starfield() {
     const canvas = ref.current!
     const ctx = canvas.getContext('2d')!
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const colors = ['#F5F0E6', '#E2BE6A', '#B8862B']
+    const cs = getComputedStyle(document.documentElement)
+    const colors = ['--star-a', '--star-b', '--star-c'].map((v) => cs.getPropertyValue(v).trim() || '#F5F0E6')
     type Star = { x: number; y: number; r: number; c: string; tw: number; sp: number }
     let stars: Star[] = []
     let w = 0

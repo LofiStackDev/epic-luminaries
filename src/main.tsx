@@ -1,31 +1,59 @@
 import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import './styles.css'
+import { Demo } from './components/Demo'
 import { Hero } from './components/Hero'
-import { Faq, FinalCall, Footer, Gallery, Memorials, Minds, Nav, Pricing, Reverence, Steps } from './components/Sections'
+import { Pantheon } from './components/Pantheon'
+import { Capabilities, Conversation, Faq, FinalCall, Flow, Footer, Memorial, Nav, Pricing, Principles, Values } from './components/Sections'
 import { Starfield } from './components/Starfield'
-import { startLevelLoop, stopAll } from './voice'
+import { Reticle } from './components/fx'
+import { prefersReducedMotion, startLevelLoop, stopAll } from './voice'
 
 function App() {
   useEffect(() => {
     startLevelLoop()
     const off = () => document.hidden && stopAll()
     document.addEventListener('visibilitychange', off)
-    return () => document.removeEventListener('visibilitychange', off)
+
+    let lenis: Lenis | null = null
+    let raf = 0
+    if (!prefersReducedMotion()) {
+      lenis = new Lenis({ duration: 1.15, anchors: { offset: -72 }, smoothWheel: true })
+      const tick = (t: number) => {
+        lenis?.raf(t)
+        raf = requestAnimationFrame(tick)
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    return () => {
+      document.removeEventListener('visibilitychange', off)
+      cancelAnimationFrame(raf)
+      lenis?.destroy()
+    }
   }, [])
 
   return (
     <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Starfield />
       <div className="nebula" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
+      <Reticle />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
-        <Minds />
-        <Gallery />
-        <Steps />
-        <Memorials />
-        <Reverence />
+        <Values />
+        <Demo />
+        <Flow />
+        <Capabilities />
+        <Pantheon />
+        <Conversation />
+        <Principles />
+        <Memorial />
         <Pricing />
         <Faq />
         <FinalCall />

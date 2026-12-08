@@ -1,204 +1,153 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { RING, byId, portrait, shortName } from '../data'
-import { listen, prefersReducedMotion, speak, stopAll, useVoice } from '../voice'
-import { GoldOrb } from './GoldOrb'
-import { Caption, MicIcon, PlayIcon } from './Voice'
-import { Wave } from './Wave'
+import { DEMO_ANSWERS, DEMO_QUESTIONS, LINKS, byId } from '../data'
+import { LumenOrb } from '../three/lazy'
+import { simulateListening, speak, stopAll, think, useVoice, type Mode } from '../voice'
+import { Magnetic } from './fx'
+import { PlayIcon } from './Voice'
 
-const TICKS = Array.from({ length: 120 }, (_, i) => i)
+const KEY = 'hero-sample'
+const STATES: { mode: Mode; label: string }[] = [
+  { mode: 'idle', label: 'Idle' },
+  { mode: 'listening', label: 'Listening' },
+  { mode: 'thinking', label: 'Thinking' },
+  { mode: 'speaking', label: 'Speaking' },
+]
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export function Hero() {
-  const [selId, setSelId] = useState('tagore')
-  const [touched, setTouched] = useState(false)
-  const [micNote, setMicNote] = useState<string | null>(null)
   const v = useVoice()
-  const lum = byId(selId)
-  const key = `hero-${lum.id}`
-  const speaking = v.mode === 'speaking' && v.key === key
-  const listening = v.mode === 'listening' && v.key === key
-  const firstName = shortName(lum)
+  const [preview, setPreview] = useState<Mode | null>(null)
+  const [line, setLine] = useState<{ who: 'you' | 'lum'; text: string } | null>(null)
+  const run = useRef(0)
+  const ours = v.key === KEY
+  const live: Mode = preview ?? (ours ? v.mode : 'idle')
+  const busy = ours && v.mode !== 'idle'
 
-  // Drift through the ring until the visitor takes over.
+  // a finished sample clears its caption a moment later
   useEffect(() => {
-    if (touched || v.mode !== 'idle' || prefersReducedMotion()) return
-    const t = window.setTimeout(() => {
-      setSelId((id) => RING[(RING.indexOf(id) + 1) % RING.length])
-    }, 6500)
-    return () => window.clearTimeout(t)
-  }, [selId, touched, v.mode])
+    if (!ours && line && !busy) {
+      const t = setTimeout(() => setLine(null), 2500)
+      return () => clearTimeout(t)
+    }
+  }, [ours, busy, line])
 
-  const choose = (id: string) => {
-    setTouched(true)
-    setMicNote(null)
-    if (id !== selId) stopAll()
-    setSelId(id)
-  }
-
-  const onHear = () => {
-    setTouched(true)
-    setMicNote(null)
-    if (speaking) stopAll()
-    else speak(key, lum.quote, lum.tts)
-  }
-
-  const onTalk = async () => {
-    setTouched(true)
-    if (listening) {
+  const playSample = async () => {
+    if (busy) {
+      run.current++
       stopAll()
-      setMicNote(null)
+      setLine(null)
       return
     }
-    setMicNote('Allow your microphone so the orb can hear you. Nothing is recorded.')
-    const ok = await listen(key)
-    setMicNote(
-      ok
-        ? `Say hello to ${firstName}. Full voice calls begin once you sign up.`
-        : 'Microphone is off. You can still type to any luminary after signing up.',
-    )
+    const my = ++run.current
+    setPreview(null)
+    const tagore = byId('tagore')
+    simulateListening(KEY)
+    setLine({ who: 'you', text: DEMO_QUESTIONS[0] })
+    await wait(2300)
+    if (my !== run.current) return
+    think(KEY)
+    await wait(1500)
+    if (my !== run.current) return
+    const answer = DEMO_ANSWERS.tagore[0]
+    setLine({ who: 'lum', text: answer })
+    speak(KEY, answer, tagore.tts)
   }
-
-  const status = speaking ? 'Speaking' : listening ? 'Listening' : 'On the line'
 
   return (
     <section className="hero" id="top">
-      <div className="hero-copy">
-        <p className="pill-note">
-          <span className="live-dot" aria-hidden="true" />
-          Voice calls now open in 7 languages
-        </p>
-        <h1>History's greatest minds, now taking your call.</h1>
-        <p className="lede">
-          Talk with 45 saints, scientists, poets and leaders. Each one answers in their own voice, cadence and way of
-          thinking, by voice or by text.
-        </p>
-        <div className="cta-row">
-          <a className="btn btn-gold" href="#pricing">
-            Start a free conversation
-          </a>
-          <a className="btn btn-ghost" href="#luminaries">
-            Meet the luminaries
-          </a>
-        </div>
-        <p className="fine">No credit card. 5 free conversations every month.</p>
-        <dl className="facts">
-          <div>
-            <dt>45</dt>
-            <dd>luminaries</dd>
-          </div>
-          <div>
-            <dt>7</dt>
-            <dd>languages</dd>
-          </div>
-          <div>
-            <dt>Voice</dt>
-            <dd>or text, your choice</dd>
-          </div>
-          <div>
-            <dt>Memory</dt>
-            <dd>across every call</dd>
-          </div>
-        </dl>
+      <div className="hero-orb">
+        <LumenOrb preview={preview} />
       </div>
 
-      <div className="astro-wrap">
-        <div className="astro">
-          <svg className="astro-lines" viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="49.5" className="ln-soft" />
-            <g className="spin-slow">
-              {TICKS.map((i) => {
-                const a = (i / TICKS.length) * Math.PI * 2
-                const long = i % 10 === 0
-                const r1 = long ? 46.2 : 47.4
-                return (
-                  <line
-                    key={i}
-                    x1={50 + Math.cos(a) * r1}
-                    y1={50 + Math.sin(a) * r1}
-                    x2={50 + Math.cos(a) * 48.6}
-                    y2={50 + Math.sin(a) * 48.6}
-                    className={long ? 'ln' : 'ln-soft'}
-                  />
-                )
-              })}
-            </g>
-            <circle cx="50" cy="50" r="43" className="ln-dash spin-rev" />
-            <circle cx="50" cy="50" r="33" className="ln-soft" />
-          </svg>
-
-          <div className="astro-core">
-            <GoldOrb className="astro-orb" />
-            <div className="core-portrait">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.img
-                  key={lum.id}
-                  src={portrait(lum.img, 420)}
-                  alt={lum.name}
-                  initial={{ opacity: 0, scale: 1.06 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <ul className="ring" aria-label="Choose a luminary">
-            {RING.map((id, i) => {
-              const l = byId(id)
-              const a = (-90 + i * (360 / RING.length)) * (Math.PI / 180)
-              return (
-                <li key={id} style={{ left: `${50 + Math.cos(a) * 43}%`, top: `${50 + Math.sin(a) * 43}%` }}>
-                  <button
-                    type="button"
-                    className={`ring-btn ${id === selId ? 'is-on' : ''}`}
-                    aria-pressed={id === selId}
-                    aria-label={l.name}
-                    onClick={() => choose(id)}
-                  >
-                    <img src={portrait(l.img, 140)} alt="" loading="lazy" />
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-
-        <div className="call-card" aria-live="polite">
-          <div className="call-head">
-            <div>
-              <p className="call-name">{lum.name}</p>
-              <p className="call-sub">{lum.voice}</p>
-            </div>
-            <span className={`status ${speaking || listening ? 'is-live' : ''}`}>
-              <span className="live-dot" aria-hidden="true" />
-              {status}
-            </span>
-          </div>
-          <Wave active={speaking || listening} bars={34} />
-          {micNote && listening ? (
-            <p className="caption mic-note">{micNote}</p>
-          ) : (
-            <Caption text={`“${lum.quote}”`} voiceKey={key} />
-          )}
-          {micNote && !listening && <p className="micro">{micNote}</p>}
-          <div className="call-actions">
-            <button type="button" className="btn btn-gold btn-sm" onClick={onHear} aria-pressed={speaking}>
-              <PlayIcon playing={speaking} />
-              {speaking ? 'Stop' : `Hear ${firstName}`}
-            </button>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={onTalk} aria-pressed={listening}>
-              <MicIcon />
-              {listening ? 'Hang up' : `Talk to ${firstName}`}
-            </button>
-          </div>
-          <p className="micro">
-            {lum.provenance === 'archival'
-              ? 'AI voice modelled on surviving recordings.'
-              : 'AI voice imagined from historical accounts. No recordings survive.'}
+      <div className="hero-inner">
+        <motion.div
+          className="hero-copy"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+        >
+          <p className="status-pill">
+            <span className="live-dot" aria-hidden="true" />
+            Voice calls with 45 luminaries
           </p>
-        </div>
+          <h1 className="display">
+            History’s greatest minds, <em>in conversation with you.</em>
+          </h1>
+          <p className="lede">
+            Ask Tagore about courage, Einstein about wonder, Rumi about love. Each AI luminary is built from their own
+            life, writings and era, and answers in their voice, by voice or text.
+          </p>
+          <div className="cta-row">
+            <Magnetic>
+              <a className="btn btn-primary" href={LINKS.app}>
+                Start a free conversation
+              </a>
+            </Magnetic>
+            <a className="btn btn-ghost" href="#demo">
+              Experience a live demo
+            </a>
+          </div>
+          <p className="fine">Free forever on Explorer. No credit card needed.</p>
+        </motion.div>
+
+        <motion.div
+          className="hero-console"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.6 }}
+        >
+          <div className="state-row" role="group" aria-label="Preview the voice states">
+            {STATES.map((s) => (
+              <button
+                key={s.mode}
+                type="button"
+                className={`state-btn ${live === s.mode ? 'is-on' : ''}`}
+                aria-pressed={preview === s.mode}
+                onClick={() => {
+                  if (busy) {
+                    run.current++
+                    stopAll()
+                    setLine(null)
+                  }
+                  setPreview((p) => (p === s.mode ? null : s.mode))
+                }}
+              >
+                <span className="state-dot" aria-hidden="true" />
+                {s.label}
+              </button>
+            ))}
+          </div>
+          <div className="hero-line" aria-live="polite">
+            <AnimatePresence mode="wait">
+              {line ? (
+                <motion.p
+                  key={line.text}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className={`hero-line-text who-${line.who}`}
+                >
+                  <span className="mono">{line.who === 'you' ? 'You' : 'Tagore'}</span>
+                  {line.text}
+                </motion.p>
+              ) : (
+                <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="hero-line-text hint">
+                  Tap a state to preview it, or play a sample call with Tagore.
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={playSample} aria-pressed={busy}>
+            <PlayIcon playing={busy} />
+            {busy ? 'End sample' : 'Play a sample call'}
+          </button>
+        </motion.div>
       </div>
+
+      <a className="scroll-cue" href="#values" aria-label="Scroll to learn more">
+        <span />
+      </a>
     </section>
   )
 }

@@ -198,6 +198,22 @@ export const LUMINARIES: Luminary[] = [
 
 export const byId = (id: string) => LUMINARIES.find((l) => l.id === id)!
 
+/** Lifetime and the works each luminary is grounded in (shown as HUD readouts). */
+export const META: Record<string, { era: string; corpus: string }> = {
+  tagore: { era: '1861 to 1941', corpus: 'Gitanjali, Gora, 2,000+ songs' },
+  einstein: { era: '1879 to 1955', corpus: 'Relativity papers, letters, essays' },
+  buddha: { era: 'c. 5th century BCE', corpus: 'Dhammapada, Pali Canon' },
+  rumi: { era: '1207 to 1273', corpus: 'Masnavi, Divan-e Shams' },
+  vivekananda: { era: '1863 to 1902', corpus: 'Chicago addresses, Raja Yoga, letters' },
+  curie: { era: '1867 to 1934', corpus: 'Pierre Curie (1923), lectures, notebooks' },
+  teresa: { era: '1910 to 1997', corpus: 'Letters, speeches, Come Be My Light' },
+  aurelius: { era: '121 to 180', corpus: 'Meditations, letters to Fronto' },
+  laotzu: { era: 'c. 6th century BCE', corpus: 'Tao Te Ching' },
+  nazrul: { era: '1899 to 1976', corpus: 'Agnibeena, Bidrohi, Nazrul Geeti' },
+  ramakrishna: { era: '1836 to 1886', corpus: 'The Gospel of Sri Ramakrishna' },
+  shahjalal: { era: '1271 to 1346', corpus: 'Sylhet tradition, Ibn Battuta’s account' },
+}
+
 const SHORT: Record<string, string> = {
   buddha: 'the Buddha',
   teresa: 'Mother Teresa',
@@ -219,62 +235,132 @@ export const FILTERS: { key: 'featured' | Category; label: string }[] = [
   { key: 'leadership', label: 'Leadership' },
 ]
 
-/** Sample answers to one question, written in each luminary's manner. */
-export const QUESTION = 'How do I stop being afraid of failing?'
-export const ANSWERS: { id: string; text: string; source: string }[] = [
+/* ------------------------------------------------------------------ */
+/* Verified destinations (from the current Epic Luminaries site).      */
+/* ------------------------------------------------------------------ */
+const REF = 'https://sayan30082000.github.io/Epic-Luminaries'
+export const LINKS = {
+  app: 'https://epic-luminaries.asktechguy.com/',
+  signIn: 'https://epic-luminaries.asktechguy.com/login',
+  pricing: 'https://epic-luminaries.asktechguy.com/pricing',
+  about: `${REF}/about.html`,
+  help: `${REF}/help.html`,
+  privacy: `${REF}/privacy.html`,
+  terms: `${REF}/terms.html`,
+  refund: `${REF}/refund.html`,
+  maker: 'https://lofistack.com/',
+}
+
+/* ------------------------------------------------------------------ */
+/* Live demo: sample questions, answered in each luminary's manner.    */
+/* These are written samples for the preview, not live AI output.      */
+/* ------------------------------------------------------------------ */
+export const DEMO_IDS = ['tagore', 'einstein', 'aurelius', 'buddha']
+export const DEMO_QUESTIONS = ['How do I stop being afraid of failing?', 'How do I find peace when everything feels uncertain?']
+export const DEMO_ANSWERS: Record<string, string[]> = {
+  tagore: [
+    'The river does not fear the stones in its path, my friend. It sings over them. Your fear is only the shore telling you the water is deep. Step in. The song begins where the footing ends.',
+    'Peace is not a harbour you reach after the storm. It is the stillness at the centre of the storm, the way a lamp keeps its flame inside the glass. Shelter your small flame, and let the wind do as it pleases.',
+  ],
+  einstein: [
+    'Let us try a small thought experiment. Imagine you never fail, not once. What have you learned? Nothing at all. A failure is only the experiment returning an answer you did not expect. I was wrong many times. That is how I found the few things I was right about.',
+    'Uncertainty is the natural condition of anyone who is still curious. I lived through two wars and a great deal of upheaval, and what steadied me was wonder. When the world feels unsteady, study something beautiful. The mind settles when it has a mystery worth its attention.',
+  ],
+  aurelius: [
+    'Ask first what is in your control. The effort is yours. The outcome is not. If you have done your part well, the failure belongs to fortune, not to you. So do the work in front of you this morning, and let that be enough.',
+    'You are disturbed not by events, but by your judgement of them, and that judgement you can revise at any hour. Retreat into yourself. There is no quieter place than your own mind, if you keep it in order.',
+  ],
+  buddha: [
+    'Where does this fear live? Look closely. It lives in a tomorrow that has not come. Bring your attention back to this breath. In this breath, there is no failure, only the next step, taken with care.',
+    'Everything that arises also passes away. The uncertainty you feel is the nature of all things, seen clearly for a moment. Do not grasp at what is changing. Sit with it, breathe with it, and you will find a stillness that does not depend on the world holding still.',
+  ],
+}
+
+/* ------------------------------------------------------------------ */
+/* Section content                                                     */
+/* ------------------------------------------------------------------ */
+export const VALUES = [
+  { k: '45', v: 'Luminaries across 2,500 years' },
+  { k: '7', v: 'Languages with Seeker' },
+  { k: 'Voice', v: 'or text, switch any time' },
+  { k: 'Free', v: '5 conversations a month, no card' },
+]
+
+/** How a conversation flows. A real sequence, so it is numbered. */
+export const FLOW = [
+  { title: 'You ask', body: 'Speak out loud or type. Ask about a decision, grief, purpose or anything on your mind.' },
+  { title: 'They listen', body: 'Your question is understood in your language. Seeker adds 7 languages.' },
+  { title: 'They reflect', body: 'Each luminary answers from their own life, writings and era, not from a generic script.' },
+  { title: 'They answer', body: 'In their own voice and cadence on a voice call, or in their own words by text.' },
+  { title: 'They remember', body: 'Your conversations stay with you, so every visit picks up where you left off.' },
+]
+
+export const CAPABILITIES = [
   {
-    id: 'tagore',
-    text: 'The river does not fear the stones in its path, my friend. It sings over them. Your fear is only the shore telling you the water is deep. Step in. The song begins where the footing ends.',
-    source: 'Drawn from Gitanjali (1910) and Stray Birds (1916)',
+    key: 'voice',
+    title: 'Voice calls with luminaries',
+    body: 'Talk out loud and hear them answer. 30 minutes a month on Scholar, 120 minutes on Sage.',
   },
   {
-    id: 'einstein',
-    text: 'Let us try a small thought experiment. Imagine you never fail, not once. What have you learned? Nothing at all. A failure is only the experiment returning an answer you did not expect. I was wrong many times. That is how I found the few things I was right about.',
-    source: 'Drawn from his letters and The World As I See It (1934)',
+    key: 'text',
+    title: 'Text conversations',
+    body: 'Prefer to read and reflect? Every luminary is a message away, at your own pace.',
   },
   {
-    id: 'aurelius',
-    text: 'Ask first what is in your control. The effort is yours. The outcome is not. If you have done your part well, the failure belongs to fortune, not to you. So do the work in front of you this morning, and let that be enough.',
-    source: 'Drawn from Meditations, Books II, IV and VI',
+    key: 'lang',
+    title: '7 languages',
+    body: 'Ask in the language you think in. 7 languages come with the Seeker plan.',
   },
   {
-    id: 'buddha',
-    text: 'Where does this fear live? Look closely. It lives in a tomorrow that has not come. Bring your attention back to this breath. In this breath, there is no failure, only the next step, taken with care.',
-    source: 'Drawn from the Dhammapada and the Satipatthana Sutta',
+    key: 'memory',
+    title: 'Conversations that remember',
+    body: 'Pick up where you left off, so a conversation can grow into a practice.',
+  },
+  {
+    key: 'memorial',
+    title: 'Memorial Corner',
+    body: 'Keep someone you have lost close, with a photo, memories and optional voice recordings.',
+  },
+  {
+    key: 'private',
+    title: 'Private by default',
+    body: 'Conversations and memorials are encrypted, never shared, and yours to delete at any time.',
   },
 ]
 
-export const STEPS = [
-  {
-    title: 'Choose who to call',
-    body: 'Pick a luminary whose life speaks to what you are going through: grief, a hard decision, a creative block, faith.',
-  },
-  {
-    title: 'Speak, or type',
-    body: 'Talk out loud and they answer out loud, in their own cadence. Prefer to read? Switch to text at any moment.',
-  },
-  {
-    title: 'Go deeper over time',
-    body: 'They remember what you shared, so every call picks up where the last one ended.',
-  },
-]
+/** Example conversation shown in the chat section (written sample). */
+export const CONVERSATION = {
+  id: 'rumi',
+  turns: [
+    { who: 'you', text: 'How do I know if what I feel is really love?' },
+    {
+      who: 'lum',
+      text: 'Do not ask the lamp whether it is burning. Look at what it lights. If your love makes you kinder to strangers, it is love. If it makes the whole world smaller than one face, it is still only longing, and longing is the doorway.',
+    },
+    { who: 'you', text: 'And if it fades?' },
+    {
+      who: 'lum',
+      text: 'Then it was teaching you its shape so you would recognise it again. Nothing that has truly opened your heart is ever lost. It only changes the room it is sitting in.',
+    },
+  ],
+}
 
 export const PROMISES = [
   {
-    title: 'Clearly AI, always',
-    body: 'Every conversation is labelled as an AI interpretation. A luminary never claims to be the real person.',
+    title: 'Every faith, equally',
+    body: 'Every tradition is presented side by side, with the same care and respect. None leads, none is ranked.',
   },
   {
-    title: 'Grounded in the record',
-    body: 'Answers draw on their published works, letters and speeches, and name what they drew from.',
+    title: 'A guide, not an authority',
+    body: 'Luminaries help you think. They do not issue religious rulings. For those, turn to your community and teachers.',
   },
   {
-    title: 'Honest about the voice',
-    body: 'Where recordings survive, the voice is modelled on them. Where none exist, we say it is imagined from historical accounts.',
+    title: 'Honest about what they are',
+    body: 'Every luminary is an AI character built from a life and its work. A way to explore ideas, never the real person speaking.',
   },
   {
-    title: 'Reverent to every faith',
-    body: 'Each luminary speaks with the respect their tradition expects, and says plainly when a question falls outside what they taught.',
+    title: 'Private by default',
+    body: 'Your conversations and memorials are encrypted and never shared. Only you can see them.',
   },
 ]
 
@@ -285,6 +371,7 @@ export type Plan = {
   blurb: string
   features: string[]
   cta: string
+  href: string
   popular?: boolean
 }
 
@@ -293,30 +380,34 @@ export const PLANS: Plan[] = [
     name: 'Explorer',
     monthly: 0,
     blurb: 'Free forever',
-    features: ['5 conversations a month', 'Text chat with featured luminaries', '1 Memorial Corner'],
+    features: ['5 AI conversations a month', 'Basic Luminary profiles', '1 Memorial Corner'],
     cta: 'Begin free',
+    href: LINKS.app,
   },
   {
     name: 'Seeker',
     monthly: 4.99,
     blurb: 'For a daily practice',
-    features: ['50 conversations a month', 'All 45 luminaries', '7 languages'],
+    features: ['50 AI conversations a month', 'All 45 Luminaries', '7 languages'],
     cta: 'Choose Seeker',
+    href: LINKS.pricing,
   },
   {
     name: 'Scholar',
     monthly: 14.99,
     blurb: 'Talk out loud',
-    features: ['Unlimited conversations', '30 minutes of voice calls', '1 Memorial soul', 'Priority support'],
+    features: ['Unlimited conversations', 'Voice calls with Luminaries (30 min)', '1 Memorial soul', 'Priority support'],
     cta: 'Choose Scholar',
+    href: LINKS.pricing,
     popular: true,
   },
   {
     name: 'Sage',
     monthly: 29.99,
-    blurb: 'For families and teachers',
-    features: ['Everything in Scholar', '120 minutes of voice calls', 'Up to 5 Memorial souls', 'Voice memorials', 'Early access'],
+    blurb: 'The full experience',
+    features: ['Everything in Scholar', 'Voice calls (120 min)', 'Up to 5 Memorial souls', 'Voice memorials', 'Early access'],
     cta: 'Choose Sage',
+    href: LINKS.pricing,
   },
 ]
 
@@ -327,31 +418,41 @@ export const FOUNDING: Plan = {
   blurb: 'One payment, no renewals. Only 1,000 places.',
   features: ['Everything in Scholar, forever', 'Founding member badge', 'A say in new features'],
   cta: 'Claim a founding place',
+  href: LINKS.pricing,
 }
 
+/** From the current site's FAQ and Help page. */
 export const FAQ = [
   {
-    q: 'Are the luminaries real people speaking?',
-    a: 'No. Each luminary is an AI interpretation built from that person’s published works, letters, speeches and well-documented history. Every conversation is labelled as AI, and no luminary will claim to be the real person.',
+    q: 'Are the Luminaries real people speaking?',
+    a: 'No. Each Luminary is an AI character built from that person’s life, writings and era. They are a way to explore ideas, not the real person.',
   },
   {
-    q: 'How close are the voices to the real thing?',
-    a: 'Where recordings survive, as with Tagore, Einstein, Nazrul and Mother Teresa, the voice is modelled on their accent, pace and tone. For figures who were never recorded, like the Buddha or Rumi, the voice is imagined from historical accounts, and we say so on their profile.',
-  },
-  {
-    q: 'How accurate are the answers and translations?',
-    a: 'Answers are grounded in each figure’s own writings and name the works they drew from, so you can read the source yourself. Translations across our 7 languages are reviewed for meaning, not just words. Like any AI, a luminary can be wrong, so treat answers as a starting point for reflection.',
+    q: 'How accurate are the answers?',
+    a: 'Each Luminary draws on their life, writings and era, but AI can make mistakes. Treat their answers as a companion for reflection, not as an authority.',
   },
   {
     q: 'Is it respectful to my faith?',
-    a: 'Reverence is the design brief. Luminaries speak within their own tradition, never mock another, and say plainly when a question falls outside what they taught.',
+    a: 'Every tradition is presented with reverence and the same care. If something feels wrong, report it from the conversation and it will be reviewed.',
+  },
+  {
+    q: 'Can I talk to them out loud?',
+    a: 'Yes. Voice calls with Luminaries come with the Scholar plan (30 minutes) and the Sage plan (120 minutes). Every plan includes text conversations.',
   },
   {
     q: 'How do memorials work, and who can see them?',
-    a: 'A memorial keeps the stories, letters and voice notes of someone you have lost. It is private by default. You decide who can visit, and you can delete it at any time.',
+    a: 'You add a photo, memories and optional voice recordings. The memorial is private to your account, encrypted, and can be deleted at any time. A memorial is a way to remember, not a replacement for the person or for grief support.',
+  },
+  {
+    q: 'What is included for free?',
+    a: 'The Explorer plan is free forever, with no credit card: 5 AI conversations a month, basic Luminary profiles and 1 Memorial Corner.',
   },
   {
     q: 'Can I cancel anytime?',
-    a: 'Yes. Cancel from your account in two clicks. You keep access until the end of the period you paid for, and Explorer stays free forever.',
+    a: 'Yes. Cancel from your profile in a few taps, no questions asked. You keep your plan until the end of the period you have paid for.',
+  },
+  {
+    q: 'How do I delete my conversations or my account?',
+    a: 'You can delete any conversation or memorial at any time from the app. To delete your whole account, see the Privacy Policy.',
   },
 ]

@@ -1,25 +1,24 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react'
 import {
-  ANSWERS,
+  CAPABILITIES,
+  CONVERSATION,
   FAQ,
-  FILTERS,
+  FLOW,
   FOUNDING,
+  LINKS,
   LOGO,
   LUMINARIES,
   PLANS,
   PROMISES,
-  QUESTION,
-  STEPS,
+  VALUES,
   byId,
   portrait,
-  shortName,
-  type Category,
 } from '../data'
-import { stopAll, useVoice } from '../voice'
-import { GoldOrb } from './GoldOrb'
+import { THEME } from '../theme'
+import { LumenOrb } from '../three/lazy'
+import { Counter, Decode, Magnetic, Tilt, useInView, useSpotlight } from './fx'
 import { Caption, HearButton } from './Voice'
-import { Wave } from './Wave'
 
 /* ---------------- Nav ---------------- */
 export function Nav() {
@@ -32,8 +31,9 @@ export function Nav() {
     return () => window.removeEventListener('scroll', on)
   }, [])
   const links = [
-    ['#luminaries', 'Luminaries'],
-    ['#hear', 'Hear the difference'],
+    ['#demo', 'Live demo'],
+    ['#how', 'How it works'],
+    ['#pantheon', 'Luminaries'],
     ['#memorials', 'Memorials'],
     ['#pricing', 'Pricing'],
   ]
@@ -41,7 +41,7 @@ export function Nav() {
     <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-inner">
         <a href="#top" className="brand" aria-label="Epic Luminaries home">
-          <img src={LOGO} alt="" width="36" height="36" />
+          <img src={LOGO} alt="" width="34" height="34" />
           <span>Epic Luminaries</span>
         </a>
         <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Main">
@@ -50,21 +50,15 @@ export function Nav() {
               {label}
             </a>
           ))}
-          <a href="#pricing" className="nav-signin" onClick={() => setOpen(false)}>
+          <a href={LINKS.signIn} className="nav-signin">
             Sign in
           </a>
         </nav>
         <div className="nav-right">
-          <a href="#pricing" className="btn btn-gold btn-sm">
+          <a href={LINKS.app} className="btn btn-primary btn-sm nav-cta">
             Start free
           </a>
-          <button
-            type="button"
-            className="nav-toggle"
-            aria-expanded={open}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((o) => !o)}
-          >
+          <button type="button" className="nav-toggle" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}>
             <span />
             <span />
           </button>
@@ -74,260 +68,354 @@ export function Nav() {
   )
 }
 
-/* ---------------- One question, four minds ---------------- */
-export function Minds() {
-  const [sel, setSel] = useState(ANSWERS[0].id)
-  const v = useVoice()
-  const ans = ANSWERS.find((a) => a.id === sel)!
-  const lum = byId(sel)
-  const key = `minds-${sel}`
-  const live = v.mode === 'speaking' && v.key === key
-
+/* ---------------- Values strip ---------------- */
+export function Values() {
+  const names = LUMINARIES.map((l) => l.name)
   return (
-    <section className="section minds" id="hear">
-      <div className="section-head">
-        <h2>One question. Four very different minds.</h2>
-        <p>
-          A luminary is not a chatbot in costume. Each one reasons the way they did in life: Tagore reaches for a
-          metaphor, Einstein runs a thought experiment, Marcus Aurelius audits himself. Pick one and listen.
-        </p>
-      </div>
-
-      <div className="minds-grid">
-        <div className="minds-left">
-          <div className="bubble">
-            <span className="bubble-who">You asked</span>
-            <p>{QUESTION}</p>
-          </div>
-          <div className="minds-tabs" role="tablist" aria-label="Choose who answers">
-            {ANSWERS.map((a) => {
-              const l = byId(a.id)
-              return (
-                <button
-                  key={a.id}
-                  role="tab"
-                  type="button"
-                  aria-selected={a.id === sel}
-                  className={`mind-tab ${a.id === sel ? 'is-on' : ''}`}
-                  onClick={() => {
-                    if (a.id !== sel) stopAll()
-                    setSel(a.id)
-                  }}
-                >
-                  <img src={portrait(l.img, 96)} alt="" loading="lazy" />
-                  <span>
-                    <strong>{l.name}</strong>
-                    <small>{l.style[0]}</small>
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        <div className="answer" role="tabpanel">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={sel}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="answer-head">
-                <img src={portrait(lum.img, 120)} alt="" />
-                <div>
-                  <p className="answer-name">{lum.name}</p>
-                  <ul className="tags" aria-label="Reasoning style">
-                    {lum.style.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <Caption text={ans.text} voiceKey={key} className="answer-text" />
-              <div className="answer-foot">
-                <HearButton lum={lum} text={ans.text} voiceKey={key} label={`Hear ${shortName(lum)} answer`} className="btn btn-gold btn-sm" />
-                <Wave active={live} bars={22} className="wave-inline" />
-              </div>
-              <p className="source">{ans.source}. Sample answer, written in their manner.</p>
-            </motion.div>
-          </AnimatePresence>
+    <section className="values" id="values" aria-label="At a glance">
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...names, ...names].map((n, i) => (
+            <span key={i}>
+              {n}
+              <i />
+            </span>
+          ))}
         </div>
       </div>
-    </section>
-  )
-}
-
-/* ---------------- Gallery ---------------- */
-export function Gallery() {
-  const [filter, setFilter] = useState<'featured' | Category>('featured')
-  const v = useVoice()
-  const list = filter === 'featured' ? LUMINARIES : LUMINARIES.filter((l) => l.cats.includes(filter))
-
-  return (
-    <section className="section" id="luminaries">
-      <div className="section-head">
-        <h2>Ask Rumi about love. Ask Curie about fear.</h2>
-        <p>Every luminary has their own story, voice and way of seeing the world. Press play to hear one speak.</p>
-      </div>
-
-      <div className="filters" role="group" aria-label="Filter luminaries">
-        {FILTERS.map((f) => (
-          <button
-            key={f.key}
-            type="button"
-            className={`chip ${filter === f.key ? 'is-on' : ''}`}
-            aria-pressed={filter === f.key}
-            onClick={() => setFilter(f.key)}
-          >
-            {f.label}
-          </button>
+      <dl className="values-grid">
+        {VALUES.map((v) => (
+          <div key={v.v}>
+            <dt>{/^\d+$/.test(v.k) ? <Counter to={Number(v.k)} /> : v.k}</dt>
+            <dd>{v.v}</dd>
+          </div>
         ))}
-      </div>
-
-      <motion.ul className="cards" layout>
-        <AnimatePresence initial={false}>
-          {list.map((l) => {
-            const key = `card-${l.id}`
-            const live = v.mode === 'speaking' && v.key === key
-            return (
-              <motion.li
-                key={l.id}
-                layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.3 }}
-                className={`card ${live ? 'is-live' : ''}`}
-              >
-                <div className="card-media">
-                  <img src={portrait(l.img, 360, 450)} alt={l.name} loading="lazy" />
-                  <span className={`tier ${l.tier === 'Premium' ? 'is-premium' : ''}`}>{l.tier}</span>
-                  <Wave active={live} bars={18} className="card-wave" />
-                </div>
-                <div className="card-body">
-                  <h3>{l.name}</h3>
-                  <p className="epithet">{l.epithet}</p>
-                  <Caption text={`“${l.quote}”`} voiceKey={key} className="card-quote" />
-                  <p className="card-voice">{l.voice}</p>
-                  <div className="card-foot">
-                    <HearButton lum={l} text={l.quote} voiceKey={key} label="Hear a line" />
-                    <span className="speaks">{l.speaks.join(', ')}</span>
-                  </div>
-                </div>
-              </motion.li>
-            )
-          })}
-        </AnimatePresence>
-      </motion.ul>
-
-      <div className="center-row">
-        <a href="#pricing" className="btn btn-ghost">
-          See all 45 luminaries
-        </a>
-      </div>
+      </dl>
     </section>
   )
 }
 
 /* ---------------- How it works ---------------- */
-const NUMERALS = ['I', 'II', 'III']
-export function Steps() {
+const FLOW_ICONS = [
+  <path key="0" d="M12 3v11M8 10a4 4 0 0 0 8 0M6 11a6 6 0 0 0 12 0M12 17v4" />,
+  <path key="1" d="M3 12h3l2-5 3 10 3-13 3 11 2-3h2" />,
+  <path key="2" d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h5" />,
+  <path key="3" d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4" />,
+  <path key="4" d="M12 7v5l3 2M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" />,
+]
+export function Flow() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(-1)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 78%', 'end 55%'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 })
+  useMotionValueEvent(scrollYProgress, 'change', (p) => setActive(Math.min(FLOW.length - 1, Math.floor(p * FLOW.length * 1.02) - (p <= 0 ? 1 : 0))))
+
   return (
-    <section className="section steps-section">
+    <section className="section flow" id="how">
       <div className="section-head">
-        <h2>From first question to daily practice.</h2>
+        <p className="kicker mono">How it works</p>
+        <Decode text="From your question to their voice." />
+        <p>Every conversation moves through the same five steps, whether you speak or type.</p>
       </div>
-      <ol className="steps">
-        {STEPS.map((s, i) => (
-          <li key={s.title}>
-            <span className="numeral" aria-hidden="true">
-              {NUMERALS[i]}
-            </span>
-            <h3>{s.title}</h3>
-            <p>{s.body}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="flow-track" ref={ref}>
+        <div className="flow-line" aria-hidden="true">
+          <motion.span className="flow-line-fill" style={{ scaleX: progress }} />
+          <span className="flow-pulse" />
+        </div>
+        <ol className="flow-steps">
+          {FLOW.map((s, i) => (
+            <li key={s.title} className={i <= active ? 'is-on' : ''}>
+              <span className="flow-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  {FLOW_ICONS[i]}
+                </svg>
+              </span>
+              <span className="mono flow-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }
 
-/* ---------------- Memorials ---------------- */
-export function Memorials() {
-  return (
-    <section className="section memorials" id="memorials">
-      <div className="memorials-copy">
-        <h2>Keep the people you have lost in the conversation.</h2>
-        <p>
-          A Memorial Corner holds the stories, letters and voice notes of someone you love. Add what you remember,
-          invite family to add theirs, and on Sage, hear their words read back in a voice shaped by the notes you
-          shared.
-        </p>
-        <ul className="ticks">
-          <li>Private by default. You choose who can visit.</li>
-          <li>Built only from what you and your family add.</li>
-          <li>Delete everything, permanently, whenever you choose.</li>
-        </ul>
-        <a href="#pricing" className="btn btn-ghost">
-          Create a memorial
-        </a>
-      </div>
-
-      <div className="memorial-card" aria-label="Example memorial">
-        <div className="memorial-flame" aria-hidden="true">
+/* ---------------- Capabilities ---------------- */
+function CapVisual({ k }: { k: string }) {
+  switch (k) {
+    case 'voice':
+      return (
+        <div className="cv-voice" aria-hidden="true">
+          {Array.from({ length: 36 }, (_, i) => (
+            <span key={i} style={{ animationDelay: `${(i % 9) * -0.13}s`, ['--h' as string]: `${30 + ((i * 37) % 70)}%` }} />
+          ))}
+        </div>
+      )
+    case 'text':
+      return (
+        <div className="cv-text" aria-hidden="true">
+          <span className="b1" />
+          <span className="b2" />
+          <span className="b3">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+      )
+    case 'lang':
+      return (
+        <div className="cv-lang" aria-hidden="true">
+          <span className="cv-seven">7</span>
+          <span className="orbit">
+            {Array.from({ length: 7 }, (_, i) => (
+              <i key={i} style={{ transform: `rotate(${i * (360 / 7)}deg) translateX(46px)` }} />
+            ))}
+          </span>
+        </div>
+      )
+    case 'memory':
+      return (
+        <div className="cv-memory" aria-hidden="true">
+          {['Mon', 'Thu', 'Sun'].map((d, i) => (
+            <span key={d} style={{ animationDelay: `${i * 0.6}s` }}>
+              <i />
+              {d}
+            </span>
+          ))}
+        </div>
+      )
+    case 'memorial':
+      return (
+        <div className="cv-flame" aria-hidden="true">
           <span />
         </div>
-        <p className="memorial-label">Example memorial</p>
-        <p className="memorial-name">Nani’s Corner</p>
-        <p className="memorial-dates">1938 to 2021</p>
-        <dl className="memorial-stats">
-          <div>
-            <dt>14</dt>
-            <dd>voice notes</dd>
+      )
+    default:
+      return (
+        <div className="cv-lock" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <rect x="5" y="10" width="14" height="10" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
+          </svg>
+          <span className="cipher mono">a9f3 c1e7 52bd 0f84</span>
+        </div>
+      )
+  }
+}
+
+function CapCard({ c }: { c: (typeof CAPABILITIES)[number] }) {
+  const ref = useSpotlight<HTMLLIElement>()
+  return (
+    <li ref={ref} className={`cap cap-${c.key}`}>
+      <CapVisual k={c.key} />
+      <h3>{c.title}</h3>
+      <p>{c.body}</p>
+    </li>
+  )
+}
+
+export function Capabilities() {
+  return (
+    <section className="section caps" id="capabilities">
+      <div className="section-head">
+        <p className="kicker mono">What you can do</p>
+        <Decode text="Built for real conversations." />
+        <p>Talk, read, remember and keep the people you love close. Everything an Epic Luminaries account includes.</p>
+      </div>
+      <ul className="bento">
+        {CAPABILITIES.map((c) => (
+          <CapCard key={c.key} c={c} />
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/* ---------------- A conversation ---------------- */
+export function Conversation() {
+  const lum = byId(CONVERSATION.id)
+  const { ref, inView } = useInView<HTMLDivElement>('0px 0px -25% 0px')
+  const [shown, setShown] = useState(0)
+  const [typing, setTyping] = useState(false)
+  const [round, setRound] = useState(0)
+
+  useEffect(() => {
+    if (!inView) return
+    let alive = true
+    const timers: number[] = []
+    const play = (i: number) => {
+      if (!alive || i >= CONVERSATION.turns.length) return
+      const t = CONVERSATION.turns[i]
+      setTyping(t.who === 'lum')
+      timers.push(
+        window.setTimeout(
+          () => {
+            if (!alive) return
+            setTyping(false)
+            setShown(i + 1)
+            timers.push(window.setTimeout(() => play(i + 1), t.who === 'lum' ? 2400 : 900))
+          },
+          t.who === 'lum' ? 1600 : 500,
+        ),
+      )
+    }
+    setShown(0)
+    play(0)
+    return () => {
+      alive = false
+      timers.forEach(clearTimeout)
+    }
+  }, [inView, round])
+
+  return (
+    <section className="section convo">
+      <div className="convo-grid">
+        <div className="convo-copy">
+          <p className="kicker mono">A conversation</p>
+          <Decode text="Ask Rumi about love." />
+          <p>
+            Luminaries do not recite quotes. They answer you, in the images and rhythm of their own work, and follow the
+            conversation where you take it.
+          </p>
+          <Tilt className="convo-portrait" max={8}>
+            <img src={portrait(lum.img, 520, 640)} alt={`${lum.name}, ${lum.epithet}`} loading="lazy" />
+            <span className="glare" aria-hidden="true" />
+            <span className="convo-portrait-name">
+              <span className="lum-name">{lum.name}</span>
+              <span className="mono dim">{lum.epithet}</span>
+            </span>
+          </Tilt>
+        </div>
+
+        <div className="chat panel" ref={ref}>
+          <div className="chat-head">
+            <img src={portrait(lum.img, 80)} alt="" />
+            <div>
+              <p className="lum-name sm">{lum.name}</p>
+              <p className="mono dim">{typing ? 'Thinking' : shown >= CONVERSATION.turns.length ? 'Waiting for you' : 'On a call'}</p>
+            </div>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRound((r) => r + 1)}>
+              Replay
+            </button>
           </div>
-          <div>
-            <dt>36</dt>
-            <dd>letters</dd>
+          <div className="chat-body" aria-live="polite">
+            <AnimatePresence initial={false}>
+              {CONVERSATION.turns.slice(0, shown).map((t, i) => (
+                <motion.div
+                  key={`${round}-${i}`}
+                  className={`bubble ${t.who === 'you' ? 'you' : 'lum'}`}
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <span className="mono">{t.who === 'you' ? 'You' : 'Rumi'}</span>
+                  {t.who === 'lum' ? (
+                    <>
+                      <Caption text={t.text} voiceKey={`convo-${i}`} />
+                      <HearButton lum={lum} text={t.text} voiceKey={`convo-${i}`} label="Listen" className="btn btn-link btn-xs" />
+                    </>
+                  ) : (
+                    <p>{t.text}</p>
+                  )}
+                </motion.div>
+              ))}
+            </AnimatePresence>
+            {typing && (
+              <div className="bubble lum thinking">
+                <span className="dots" aria-label="Rumi is thinking">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
+            )}
           </div>
-          <div>
-            <dt>9</dt>
-            <dd>recipes</dd>
-          </div>
-        </dl>
-        <p className="memorial-quote">“Cook slowly, and feed whoever comes to the door.”</p>
-        <p className="memorial-share">Shared with 4 family members</p>
+          <p className="micro">Sample conversation, written in Rumi’s manner.</p>
+        </div>
       </div>
     </section>
   )
 }
 
-/* ---------------- Promise ---------------- */
-const PROMISE_ICONS = [
-  <path key="a" d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3Z" />,
-  <path key="b" d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6" />,
-  <path key="c" d="M3 12h2l2-5 3 10 3-13 3 11 2-3h3" />,
-  <path key="d" d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />,
+/* ---------------- Principles ---------------- */
+const PRINCIPLE_ICONS = [
+  <path key="a" d="M12 3v18M5 8h14M7 8l-3 7h6zM17 8l-3 7h6z" />,
+  <path key="b" d="M4 19l7-7M14 4l6 6-8 8-6-6zM15 9l-6 6" />,
+  <path key="c" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM9 10h.01M15 10h.01M9 15c1.5 1 4.5 1 6 0" />,
+  <path key="d" d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3Z" />,
 ]
-export function Reverence() {
+export function Principles() {
   return (
-    <section className="section promise" id="promise">
-      <div className="section-head">
-        <h2>Built with reverence.</h2>
-        <p>Bringing great minds back into conversation is a responsibility. These are the rules every luminary follows.</p>
+    <section className="section principles" id="principles">
+      <div className="principles-grid">
+        <div className="principles-head">
+          <p className="kicker mono">Our principles</p>
+          <Decode text="Built with reverence." />
+          <p>Bringing great minds back into conversation is a responsibility. These rules shape every luminary.</p>
+        </div>
+        <ul className="principle-list">
+          {PROMISES.map((p, i) => (
+            <li key={p.title}>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {PRINCIPLE_ICONS[i]}
+              </svg>
+              <div>
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="promise-grid">
-        {PROMISES.map((p, i) => (
-          <li key={p.title}>
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              {PROMISE_ICONS[i]}
-            </svg>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </li>
-        ))}
-      </ul>
+    </section>
+  )
+}
+
+/* ---------------- Memorial Corner ---------------- */
+export function Memorial() {
+  return (
+    <section className="section memorial" id="memorials">
+      <div className="memorial-grid">
+        <Tilt className="memorial-card panel" max={6}>
+          <span className="glare" aria-hidden="true" />
+          <div className="cv-flame lg" aria-hidden="true">
+            <span />
+          </div>
+          <p className="mono dim">Example memorial</p>
+          <p className="memorial-name">Nani’s Corner</p>
+          <ul className="memorial-parts">
+            <li>
+              <span className="mono">Photo</span>1
+            </li>
+            <li>
+              <span className="mono">Memories</span>24
+            </li>
+            <li>
+              <span className="mono">Voice notes</span>6
+            </li>
+          </ul>
+          <p className="memorial-quote">“Cook slowly, and feed whoever comes to the door.”</p>
+          <p className="mono dim">Private to your account, encrypted</p>
+        </Tilt>
+        <div className="memorial-copy">
+          <p className="kicker mono">Memorial Corner</p>
+          <Decode text="Keep the voices you miss a little closer." />
+          <p>
+            Create a private memorial of someone you have lost from a photo, a few memories and, if you like, voice
+            recordings. Sage adds voice memorials and room for up to five souls.
+          </p>
+          <ul className="ticks">
+            <li>Private to your account and encrypted.</li>
+            <li>Delete it at any time.</li>
+            <li>A way to remember, not a replacement for the person or for grief support.</li>
+          </ul>
+          <a href={LINKS.app} className="btn btn-ghost">
+            Create a memorial
+          </a>
+        </div>
+      </div>
     </section>
   )
 }
@@ -338,8 +426,9 @@ export function Pricing() {
   const price = (m: number) => (yearly ? Math.round(m * 0.8 * 100) / 100 : m)
   return (
     <section className="section" id="pricing">
-      <div className="section-head">
-        <h2>Free to begin. Less than a coffee a month to go further.</h2>
+      <div className="section-head center">
+        <p className="kicker mono">Pricing</p>
+        <Decode text="Free to begin. Less than a coffee to go further." />
       </div>
       <div className="billing" role="group" aria-label="Billing period">
         <button type="button" className={!yearly ? 'is-on' : ''} aria-pressed={!yearly} onClick={() => setYearly(false)}>
@@ -349,7 +438,6 @@ export function Pricing() {
           Yearly, save 20%
         </button>
       </div>
-
       <ul className="plans">
         {PLANS.map((p) => (
           <li key={p.name} className={`plan ${p.popular ? 'is-popular' : ''}`}>
@@ -366,20 +454,19 @@ export function Pricing() {
                 </>
               )}
             </p>
-            <p className="plan-bill">{p.monthly === 0 ? 'No card needed' : yearly ? 'Billed yearly' : 'Billed monthly'}</p>
+            <p className="plan-bill">{p.monthly === 0 ? 'Forever, no card needed' : yearly ? 'Billed yearly' : 'Billed monthly'}</p>
             <ul className="plan-features">
               {p.features.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
-            <a href="#top" className={`btn ${p.popular ? 'btn-gold' : 'btn-ghost'} btn-block`}>
+            <a href={p.href} className={`btn ${p.popular ? 'btn-primary' : 'btn-ghost'} btn-block`}>
               {p.cta}
             </a>
           </li>
         ))}
       </ul>
-
-      <div className="founding">
+      <div className="founding panel">
         <div>
           <h3>{FOUNDING.name}</h3>
           <p>{FOUNDING.blurb}</p>
@@ -394,7 +481,7 @@ export function Pricing() {
             ${FOUNDING.once}
             <small> once</small>
           </p>
-          <a href="#top" className="btn btn-gold">
+          <a href={FOUNDING.href} className="btn btn-primary">
             {FOUNDING.cta}
           </a>
         </div>
@@ -407,19 +494,27 @@ export function Pricing() {
 export function Faq() {
   return (
     <section className="section faq" id="faq">
-      <div className="section-head">
-        <h2>Before you begin.</h2>
-      </div>
-      <div className="faq-list">
-        {FAQ.map((f) => (
-          <details key={f.q}>
-            <summary>
-              {f.q}
-              <span className="faq-sign" aria-hidden="true" />
-            </summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+      <div className="faq-grid">
+        <div className="section-head">
+          <p className="kicker mono">FAQ</p>
+          <Decode text="Before you begin." />
+          <p>
+            Still need help? Read the <a href={LINKS.help}>help page</a> or reach the team through{' '}
+            <a href={LINKS.maker}>LofiStack</a>.
+          </p>
+        </div>
+        <div className="faq-list">
+          {FAQ.map((f, i) => (
+            <details key={f.q}>
+              <summary>
+                <span className="mono faq-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span className="faq-q">{f.q}</span>
+                <span className="faq-sign" aria-hidden="true" />
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -427,46 +522,69 @@ export function Faq() {
 
 /* ---------------- Final call ---------------- */
 export function FinalCall() {
+  const { ref, inView } = useInView<HTMLDivElement>('200px 0px 200px 0px')
   return (
-    <section className="final">
-      <div className="final-orb">
-        <GoldOrb />
-        <img src={LOGO} alt="" />
-      </div>
-      <h2>Who will you call first?</h2>
-      <p>Free forever on Explorer. No credit card needed.</p>
-      <div className="cta-row center">
-        <a href="#top" className="btn btn-gold">
-          Start a free conversation
-        </a>
-        <a href="#pricing" className="btn btn-ghost">
-          Compare plans
-        </a>
+    <section className="final" ref={ref}>
+      <div className="final-orb">{inView && <LumenOrb quality="low" />}</div>
+      <div className="final-copy">
+        <Decode as="h2" className="display-sm" text="Who will you call first?" />
+        <p>Free forever on Explorer. No credit card needed.</p>
+        <div className="cta-row center">
+          <Magnetic>
+            <a href={LINKS.app} className="btn btn-primary">
+              Start a free conversation
+            </a>
+          </Magnetic>
+          <a href="#pricing" className="btn btn-ghost">
+            Compare plans
+          </a>
+        </div>
       </div>
     </section>
   )
 }
 
+/* ---------------- Footer ---------------- */
 export function Footer() {
+  const other = THEME === 'aurora' ? { href: 'https://epic-luminaries.vercel.app', label: 'Gilded' } : { href: 'https://epic-luminaries-aurora.vercel.app', label: 'Aurora' }
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <a href="#top" className="brand">
-          <img src={LOGO} alt="" width="30" height="30" />
-          <span>Epic Luminaries</span>
-        </a>
-        <nav aria-label="Footer">
-          <a href="#luminaries">Luminaries</a>
+        <div className="footer-brand">
+          <a href="#top" className="brand">
+            <img src={LOGO} alt="" width="32" height="32" />
+            <span>Epic Luminaries</span>
+          </a>
+          <p>Wisdom without borders, presented with reverence.</p>
+          <p className="footer-maker">
+            A product of <a href={LINKS.maker}>LofiStack</a>
+          </p>
+        </div>
+        <nav aria-label="Explore">
+          <p className="mono dim">Explore</p>
+          <a href="#demo">Live demo</a>
+          <a href="#pantheon">Luminaries</a>
           <a href="#memorials">Memorials</a>
-          <a href="#promise">Our promise</a>
           <a href="#pricing">Pricing</a>
-          <a href="#faq">FAQ</a>
         </nav>
-        <p className="footer-note">
-          Luminaries are AI interpretations based on public writings and historical record. They are not the real people
-          and do not speak for any faith or institution.
+        <nav aria-label="Company">
+          <p className="mono dim">Company</p>
+          <a href={LINKS.about}>About</a>
+          <a href={LINKS.help}>Help</a>
+          <a href={LINKS.signIn}>Sign in</a>
+        </nav>
+        <nav aria-label="Legal">
+          <p className="mono dim">Legal</p>
+          <a href={LINKS.privacy}>Privacy</a>
+          <a href={LINKS.terms}>Terms</a>
+          <a href={LINKS.refund}>Refund policy</a>
+        </nav>
+      </div>
+      <div className="footer-base">
+        <p>Luminaries are AI characters built from each person’s life, writings and era. They are not the real people.</p>
+        <p>
+          © {new Date().getFullYear()} Epic Luminaries. All rights reserved. <a href={other.href}>View the {other.label} edition</a>
         </p>
-        <p className="footer-copy">© {new Date().getFullYear()} Epic Luminaries</p>
       </div>
     </footer>
   )
