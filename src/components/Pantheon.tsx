@@ -31,6 +31,8 @@ export function Pantheon() {
   const target = useRef(0)
   const drag = useRef<{ x: number; p: number; moved: boolean } | null>(null)
   const lastInput = useRef(0)
+  const hovering = useRef(false)
+  const section = useRef<HTMLElement>(null)
   const v = useVoice()
 
   const step = 360 / (wrap ? n : 7)
@@ -65,13 +67,17 @@ export function Pantheon() {
     let raf = 0
     let shown = -1
     let last = performance.now()
+    let onScreen = true
+    const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { rootMargin: '200px 0px' })
+    if (section.current) io.observe(section.current)
     const frame = (t: number) => {
       raf = requestAnimationFrame(frame)
       const dt = Math.min(0.1, (t - last) / 1000)
       last = t
+      if (!onScreen) return
       if (!drag.current) {
         // drift to the next mind when nobody is steering and nothing is playing
-        if (!still && wrap && t - lastInput.current > 5200 && document.querySelector('.pantheon:hover') === null) {
+        if (!still && wrap && t - lastInput.current > 5200 && !hovering.current) {
           lastInput.current = t
           if (pos.current === target.current || Math.abs(pos.current - target.current) < 0.01) target.current += 1
         }
@@ -97,7 +103,10 @@ export function Pantheon() {
       }
     }
     raf = requestAnimationFrame(frame)
-    return () => cancelAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(raf)
+      io.disconnect()
+    }
   }, [n, R, step, wrap])
 
   // stop a card's voice when it leaves the front
@@ -139,7 +148,13 @@ export function Pantheon() {
   const live = v.mode === 'speaking' && v.key === key
 
   return (
-    <section className="section pantheon" id="pantheon">
+    <section
+      className="section pantheon"
+      id="pantheon"
+      ref={section}
+      onPointerEnter={() => (hovering.current = true)}
+      onPointerLeave={() => (hovering.current = false)}
+    >
       <div className="section-head">
         <p className="kicker mono">The pantheon</p>
         <Decode text="Find the mind you need." />

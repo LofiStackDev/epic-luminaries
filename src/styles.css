@@ -2401,7 +2401,7 @@ main,
     position: relative;
     right: auto;
     width: 100%;
-    height: min(78vw, 560px);
+    height: min(58vw, 460px);
     margin-top: 74px;
   }
   .hero-inner {
@@ -2413,6 +2413,10 @@ main,
     justify-self: stretch;
     width: 100%;
     order: -1;
+    gap: 10px;
+  }
+  .hero-line {
+    min-height: 3.4em;
   }
   .scroll-cue {
     display: none;
@@ -2478,8 +2482,14 @@ main,
     grid-column: span 2;
   }
   .dossier {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
+  }
+  .dossier > * {
+    min-width: 0;
+  }
+  .dossier-play {
+    flex-wrap: wrap;
   }
   .convo-portrait {
     display: none;
@@ -2594,6 +2604,9 @@ main,
   }
   .founding {
     padding: 24px 20px;
+  }
+  .dossier {
+    padding: 22px 18px;
   }
   .founding-buy {
     flex-direction: column;

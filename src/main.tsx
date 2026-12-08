@@ -10,6 +10,9 @@ import { Capabilities, Conversation, Faq, FinalCall, Flow, Footer, Memorial, Nav
 import { Starfield } from './components/Starfield'
 import { Reticle } from './components/fx'
 import { prefersReducedMotion, startLevelLoop, stopAll } from './voice'
+import { startBootMilestones } from './boot'
+
+startBootMilestones()
 
 function App() {
   useEffect(() => {

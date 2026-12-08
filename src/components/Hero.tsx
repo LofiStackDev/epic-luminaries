@@ -4,6 +4,7 @@ import { DEMO_ANSWERS, DEMO_QUESTIONS, LINKS, byId } from '../data'
 import { LumenOrb } from '../three/lazy'
 import { simulateListening, speak, stopAll, think, useVoice, type Mode } from '../voice'
 import { Magnetic } from './fx'
+import { onBooted } from '../boot'
 import { PlayIcon } from './Voice'
 
 const KEY = 'hero-sample'
@@ -20,6 +21,8 @@ export function Hero() {
   const [preview, setPreview] = useState<Mode | null>(null)
   const [line, setLine] = useState<{ who: 'you' | 'lum'; text: string } | null>(null)
   const run = useRef(0)
+  const [booted, setBooted] = useState(false)
+  useEffect(() => onBooted(() => setBooted(true)), [])
   const ours = v.key === KEY
   const live: Mode = preview ?? (ours ? v.mode : 'idle')
   const busy = ours && v.mode !== 'idle'
@@ -64,7 +67,7 @@ export function Hero() {
         <motion.div
           className="hero-copy"
           initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={booted ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
         >
           <p className="status-pill">
@@ -94,7 +97,7 @@ export function Hero() {
         <motion.div
           className="hero-console"
           initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={booted ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.6 }}
         >
           <div className="state-row" role="group" aria-label="Preview the voice states">

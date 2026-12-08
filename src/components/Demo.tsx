@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { DEMO_ANSWERS, DEMO_IDS, DEMO_QUESTIONS, META, byId, portrait, shortName } from '../data'
 import { HoloPortrait, preloadPortraits } from '../three/lazy'
 import { listen, simulateListening, speak, stopAll, think, useVoice, type Mode } from '../voice'
-import { Decode } from './fx'
+import { Decode, useInView } from './fx'
 import { Caption, MicIcon, PlayIcon } from './Voice'
 import { Wave } from './Wave'
 
@@ -28,7 +28,11 @@ export function Demo() {
   const ours = v.key === key
   const mode: Mode = ours ? v.mode : 'idle'
 
-  useEffect(() => preloadPortraits(DEMO_IDS.map((d) => byId(d).img)), [])
+  // the hologram (WebGL + ~24k particles) is built only as the demo nears the viewport
+  const near = useInView<HTMLElement>('900px 0px 900px 0px')
+  useEffect(() => {
+    if (near.inView) preloadPortraits(DEMO_IDS.map((d) => byId(d).img))
+  }, [near.inView])
 
   const reset = () => {
     run.current++
@@ -85,7 +89,7 @@ export function Demo() {
   const status = mode === 'idle' ? 'Ready' : PHASES.find((p) => p.mode === mode)!.label
 
   return (
-    <section className="section demo" id="demo">
+    <section className="section demo" id="demo" ref={near.ref}>
       <div className="section-head center">
         <p className="kicker mono">Live demo</p>
         <Decode text="Ask a question. Watch a mind answer." />
@@ -97,7 +101,7 @@ export function Demo() {
 
       <div className="demo-grid">
         <div className="demo-stage" ref={stage}>
-          <HoloPortrait img={lum.img} anchor={stage} />
+          {near.inView && <HoloPortrait img={lum.img} anchor={stage} />}
           <span className="hud-corner tl" aria-hidden="true" />
           <span className="hud-corner tr" aria-hidden="true" />
           <span className="hud-corner bl" aria-hidden="true" />

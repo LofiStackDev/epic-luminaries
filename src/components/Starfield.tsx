@@ -52,7 +52,13 @@ export function Starfield() {
       return () => window.removeEventListener('resize', seed)
     }
     let raf = 0
+    let lastDraw = 0
     const frame = (t: number) => {
+      if (t - lastDraw < 33) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
+      lastDraw = t
       for (const s of stars) {
         s.y -= s.sp
         if (s.y < -2) s.y = h + 2

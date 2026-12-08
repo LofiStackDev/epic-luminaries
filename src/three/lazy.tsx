@@ -20,6 +20,17 @@ export function HoloPortrait(props: ComponentProps<typeof HoloPortraitImpl>) {
   )
 }
 
+/** Samples portraits one at a time in idle moments so scrolling never hitches. */
 export function preloadPortraits(imgs: string[]) {
-  import('./HoloPortrait').then((m) => m.preloadPortraits(imgs))
+  import('./HoloPortrait').then((m) => {
+    const idle = (cb: () => void) => ('requestIdleCallback' in window ? window.requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 200))
+    const next = (i: number) => {
+      if (i >= imgs.length) return
+      idle(() => {
+        m.preloadPortraits([imgs[i]])
+        next(i + 1)
+      })
+    }
+    next(0)
+  })
 }

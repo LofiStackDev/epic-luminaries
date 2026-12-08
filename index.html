@@ -60,6 +60,285 @@
     </script>
   </head>
   <body>
+    <!-- Boot screen: painted before any JavaScript loads, removed once the 3D voice core has compiled and drawn. -->
+    <style>
+      html.booting,
+      html.booting body {
+        overflow: hidden;
+      }
+      #boot {
+        --a: #d4a84b;
+        --hi: #f0d48a;
+        --bg: #05050a;
+        --ink: #f5f0e6;
+        --dim: #a1977f;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 22px;
+        background:
+          radial-gradient(ellipse 60% 45% at 50% 42%, color-mix(in srgb, var(--a) 16%, transparent), transparent 70%),
+          radial-gradient(ellipse 50% 40% at 88% 10%, color-mix(in srgb, var(--a) 10%, transparent), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.9s;
+        overflow: hidden;
+      }
+      [data-theme='aurora'] #boot {
+        --a: #6d7cff;
+        --hi: #8fd8ff;
+        --bg: #04050d;
+        --ink: #eef1ff;
+        --dim: #8a90b5;
+      }
+      #boot::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--a) 5%, transparent) 3px 4px);
+        pointer-events: none;
+      }
+      .boot-core {
+        position: relative;
+        width: min(46vmin, 260px);
+        aspect-ratio: 1;
+        transition:
+          transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.8s;
+      }
+      .boot-astro {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .boot-astro circle {
+        fill: none;
+        transform-origin: 100px 100px;
+      }
+      .b-outer {
+        stroke: var(--a);
+        stroke-opacity: 0.35;
+        stroke-width: 0.8;
+      }
+      .b-ticks {
+        stroke: var(--hi);
+        stroke-opacity: 0.7;
+        stroke-width: 5;
+        stroke-dasharray: 0.9 7.9;
+        animation: boot-spin 18s linear infinite;
+      }
+      .b-arc {
+        stroke: var(--hi);
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-dasharray: 90 488;
+        animation: boot-spin 2.4s cubic-bezier(0.6, 0.1, 0.4, 0.9) infinite;
+        filter: drop-shadow(0 0 6px var(--a));
+      }
+      .b-mid {
+        stroke: var(--a);
+        stroke-opacity: 0.5;
+        stroke-width: 0.8;
+        stroke-dasharray: 3 5;
+        animation: boot-spin 9s linear infinite reverse;
+      }
+      .b-inner {
+        stroke: var(--hi);
+        stroke-opacity: 0.4;
+        stroke-width: 0.6;
+        animation: boot-breathe 2.2s ease-in-out infinite;
+      }
+      .boot-orb {
+        position: absolute;
+        inset: 34%;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff 0%, var(--hi) 22%, color-mix(in srgb, var(--a) 60%, transparent) 46%, transparent 72%);
+        filter: blur(2px);
+        animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+      .boot-name {
+        margin: 6px 0 0;
+        font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--hi);
+        transition: opacity 0.6s;
+      }
+      .boot-bar {
+        position: relative;
+        width: min(62vw, 280px);
+        height: 2px;
+        border-radius: 2px;
+        background: color-mix(in srgb, var(--a) 22%, transparent);
+        overflow: hidden;
+      }
+      .boot-bar span {
+        position: absolute;
+        inset: 0;
+        transform-origin: left;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, var(--a), var(--hi));
+        box-shadow: 0 0 12px var(--a);
+      }
+      .boot-status {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        width: min(62vw, 280px);
+        margin: -10px 0 0;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .boot-pct {
+        color: var(--hi);
+        font-variant-numeric: tabular-nums;
+      }
+      .boot-scan {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 120px;
+        background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--a) 9%, transparent), transparent);
+        animation: boot-scan 3.2s linear infinite;
+        pointer-events: none;
+      }
+      #boot.is-done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #boot.is-done .boot-core {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+      #boot.is-done .boot-name,
+      #boot.is-done .boot-bar,
+      #boot.is-done .boot-status {
+        opacity: 0;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes boot-breathe {
+        50% {
+          transform: scale(0.92);
+          stroke-opacity: 0.8;
+        }
+      }
+      @keyframes boot-pulse {
+        50% {
+          transform: scale(1.12);
+          opacity: 0.85;
+        }
+      }
+      @keyframes boot-scan {
+        from {
+          transform: translateY(-120px);
+        }
+        to {
+          transform: translateY(100vh);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot *,
+        #boot *::before {
+          animation: none !important;
+        }
+      }
+    </style>
+    <div id="boot" role="status" aria-live="polite" aria-label="Loading Epic Luminaries">
+      <div class="boot-scan" aria-hidden="true"></div>
+      <div class="boot-core" aria-hidden="true">
+        <svg class="boot-astro" viewBox="0 0 200 200">
+          <circle class="b-outer" cx="100" cy="100" r="96" />
+          <circle class="b-ticks" cx="100" cy="100" r="88" />
+          <circle class="b-arc" cx="100" cy="100" r="92" />
+          <circle class="b-mid" cx="100" cy="100" r="72" />
+          <circle class="b-inner" cx="100" cy="100" r="54" />
+        </svg>
+        <div class="boot-orb"></div>
+      </div>
+      <p class="boot-name">Epic Luminaries</p>
+      <div class="boot-bar"><span></span></div>
+      <p class="boot-status"><span class="boot-msg">Initialising voice core</span><span class="boot-pct">00%</span></p>
+    </div>
+    <script>
+      ;(function () {
+        var el = document.getElementById('boot')
+        var bar = el.querySelector('.boot-bar span')
+        var pct = el.querySelector('.boot-pct')
+        var msg = el.querySelector('.boot-msg')
+        var start = performance.now()
+        var shown = 0
+        var target = 0.08
+        var finished = false
+        var gone = false
+        var lastT = performance.now()
+        document.documentElement.classList.add('booting')
+        function finish() {
+          if (gone) return
+          gone = true
+          el.classList.add('is-done')
+          document.documentElement.classList.remove('booting')
+          window.__bootDone = true
+          window.dispatchEvent(new Event('boot:done'))
+          setTimeout(function () {
+            el.remove()
+          }, 1000)
+        }
+        function tick(now) {
+          if (gone) return
+          now = now || performance.now()
+          var dt = Math.min(0.25, (now - lastT) / 1000)
+          lastT = now
+          // creep while waiting, but only reach 100% once the page says it is ready
+          var creep = Math.min(0.8, ((performance.now() - start) / 6000) * 0.8)
+          var goal = finished ? 1 : Math.max(target, creep)
+          // time-based easing, so slow devices are not held back by their frame rate
+          shown += (goal - shown) * (1 - Math.exp(-dt * (finished ? 9 : 5)))
+          bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')'
+          var n = Math.min(100, Math.round(shown * 100))
+          pct.textContent = (n < 10 ? '0' : '') + n + '%'
+          if (finished && shown > 0.985) return finish()
+          requestAnimationFrame(tick)
+        }
+        window.__boot = {
+          step: function (p, m) {
+            if (p > target) target = p
+            if (m && !finished) msg.textContent = m
+          },
+          done: function () {
+            if (finished) return
+            var wait = Math.max(0, 1100 - (performance.now() - start))
+            setTimeout(function () {
+              finished = true
+              msg.textContent = 'Online'
+              setTimeout(finish, 900)
+            }, wait)
+          },
+        }
+        requestAnimationFrame(tick)
+        // never trap anyone behind the loader
+        setTimeout(function () {
+          window.__boot.done()
+          setTimeout(finish, 1600)
+        }, 8000)
+      })()
+    </script>
     <div id="root">
       <!-- Server-visible content for crawlers; React replaces it on load. -->
       <main style="max-width: 720px; margin: 0 auto; padding: 120px 24px; color: #f5f0e6; font-family: 'Space Grotesk', Arial, sans-serif">

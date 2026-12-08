@@ -6,6 +6,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { GL } from '../theme'
 import { prefersReducedMotion, signal, voiceState, type Mode } from '../voice'
+import { signalCoreReady } from '../boot'
 
 /*
  * The Lumen core: Epic Luminaries' voice entity.
@@ -118,6 +119,7 @@ export function LumenOrb({ preview, className, quality = 'high' }: { preview?: M
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' })
     } catch {
       el.classList.add('orb-fallback')
+      signalCoreReady()
       return
     }
     const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5)
@@ -249,6 +251,13 @@ export function LumenOrb({ preview, className, quality = 'high' }: { preview?: M
     const ro = new ResizeObserver(resize)
     ro.observe(el)
     resize()
+    // compile every shader up front (behind the boot screen) so the first visible frames do not stutter
+    try {
+      renderer.compile(scene, camera)
+    } catch {
+      /* compile is an optimisation only */
+    }
+    let frames = 0
 
     const mouse = new THREE.Vector2()
     const onMove = (e: PointerEvent) => mouse.set((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1)
@@ -265,7 +274,7 @@ export function LumenOrb({ preview, className, quality = 'high' }: { preview?: M
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
       timer.update(now)
-      if (!visible) return
+      if (!visible && frames >= 3) return
       const dt = Math.min(timer.getDelta(), 0.05)
       const t = still ? 1.5 : timer.getElapsed()
       const mode = previewRef.current ?? voiceState().mode
@@ -319,6 +328,7 @@ export function LumenOrb({ preview, className, quality = 'high' }: { preview?: M
       barMat.opacity = Math.min(0.85, cur.bars * 0.9)
 
       composer.render()
+      if (++frames === 3) signalCoreReady()
     }
     raf = requestAnimationFrame(frame)
 
