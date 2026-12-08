@@ -22,52 +22,34 @@ export function useInView<T extends Element>(margin = '0px 0px -12% 0px') {
   return { ref, inView }
 }
 
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/\\[]{}=+*#'
+/**
+ * Word cascade: each word rises out of a mask with a slight 3D tilt and a
+ * blur that sharpens, flaring gold before it cools to its final colour.
+ */
+export function Words({ text, on, offset = 0 }: { text: string; on: boolean; offset?: number }) {
+  const words = text.split(' ')
+  return (
+    <>
+      {words.map((w, i) => (
+        <span key={i}>
+          <span className={`rv-mask ${on ? 'is-in' : ''}`} aria-hidden="true">
+            <span className="rv-word" style={{ ['--i' as string]: i + offset }}>
+              {w}
+            </span>
+          </span>
+          {i < words.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </>
+  )
+}
 
-/** Heading that decodes from machine glyphs into its text when it scrolls into view. */
+/** Section heading that cascades in word by word as it scrolls into view. */
 export function Decode({ text, as: Tag = 'h2', className }: { text: string; as?: 'h1' | 'h2' | 'h3' | 'p' | 'span'; className?: string }) {
   const { ref, inView } = useInView<HTMLElement>()
-  const [out, setOut] = useState(text)
-  const started = useRef(false)
-
-  useEffect(() => {
-    if (!inView || started.current || prefersReducedMotion()) return
-    started.current = true
-    const chars = [...text]
-    // each character locks in at its own moment; the whole line settles within ~1.1s
-    const settle = chars.map((_, i) => 120 + (i / chars.length) * 700 + Math.random() * 280)
-    const start = performance.now()
-    let raf = 0
-    const tick = () => {
-      const ms = performance.now() - start
-      let done = true
-      setOut(
-        chars
-          .map((c, i) => {
-            if (c === ' ' || ms >= settle[i]) return c
-            done = false
-            return GLYPHS[(Math.random() * GLYPHS.length) | 0]
-          })
-          .join(''),
-      )
-      if (!done) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    // guarantee the real text even if frames are throttled
-    const failsafe = window.setTimeout(() => {
-      cancelAnimationFrame(raf)
-      setOut(text)
-    }, 1400)
-    return () => {
-      cancelAnimationFrame(raf)
-      clearTimeout(failsafe)
-      setOut(text)
-    }
-  }, [inView, text])
-
   return (
-    <Tag ref={ref as never} className={className} aria-label={text}>
-      <span aria-hidden="true">{out}</span>
+    <Tag ref={ref as never} className={`reveal ${className ?? ''}`} aria-label={text}>
+      <Words text={text} on={inView} />
     </Tag>
   )
 }

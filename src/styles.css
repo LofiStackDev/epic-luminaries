@@ -662,7 +662,6 @@ main,
 /* ---------- hero ---------- */
 .hero {
   position: relative;
-  overflow-x: clip;
   min-height: 100svh;
   display: flex;
   align-items: center;
@@ -672,8 +671,9 @@ main,
   position: absolute;
   top: 0;
   bottom: 0;
-  right: -9vw;
-  width: 56vw;
+  /* centred on the right-hand column and sized from the screen height, so it never drifts into the copy on wide screens */
+  left: calc(90% - min(65vh, 760px));
+  width: min(130vh, 1520px);
   /* no z-index here: a stacking context would cut the orb off from the page backdrop and break the screen blend */
 }
 .lumen {
@@ -720,13 +720,14 @@ main,
 }
 .hero .display {
   max-width: none;
-  font-size: clamp(2.6rem, 4.3vw, 5.2rem);
+  font-size: clamp(2.6rem, 4.2vw, 4.4rem);
   line-height: 1;
   text-shadow: 0 2px 28px color-mix(in srgb, var(--bg) 70%, transparent);
 }
 .hero .display .l1,
 .hero .display em {
   display: block;
+  text-wrap: balance;
 }
 @media (min-width: 981px) {
   .hero .display .l1,
@@ -2769,6 +2770,7 @@ main,
   }
   .hero-orb {
     position: relative;
+    left: auto;
     right: auto;
     width: 100%;
     height: min(58vw, 460px);
@@ -2997,4 +2999,49 @@ main,
 
 .lumen-loading {
   background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent-hi) 22%, transparent) 0 8%, color-mix(in srgb, var(--accent) 10%, transparent) 22%, transparent 45%);
+}
+
+/* ---------- headline cascade ---------- */
+.reveal {
+  perspective: 700px;
+}
+.rv-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.06em 0.14em;
+  margin: -0.04em -0.06em -0.14em;
+}
+.rv-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(105%) rotateX(-75deg);
+  transform-origin: 50% 100%;
+}
+.rv-mask.is-in .rv-word {
+  animation: rv-rise 1.05s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  animation-delay: calc(var(--i) * 75ms);
+}
+@keyframes rv-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(105%) rotateX(-75deg);
+    color: var(--accent-hi);
+  }
+  55% {
+    opacity: 1;
+    color: var(--accent-hi);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-word,
+  .rv-mask.is-in .rv-word {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }

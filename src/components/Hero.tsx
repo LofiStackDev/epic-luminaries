@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { DEMO_ANSWERS, DEMO_QUESTIONS, LINKS, byId } from '../data'
 import { LumenOrb } from '../three/lazy'
 import { simulateListening, speak, stopAll, think, useVoice, type Mode } from '../voice'
-import { Magnetic } from './fx'
+import { Magnetic, Words } from './fx'
 import { onBooted } from '../boot'
 import { PlayIcon } from './Voice'
 
@@ -74,8 +74,13 @@ export function Hero() {
             <span className="live-dot" aria-hidden="true" />
             Voice calls with 45 luminaries
           </p>
-          <h1 className="display">
-            <span className="l1">History’s greatest minds,</span> <em>in conversation with you.</em>
+          <h1 className="display reveal" aria-label="History’s greatest minds, in conversation with you.">
+            <span className="l1">
+              <Words text="History’s greatest minds," on={booted} offset={2} />
+            </span>{' '}
+            <em>
+              <Words text="in conversation with you." on={booted} offset={5} />
+            </em>
           </h1>
           <p className="lede">
             Ask Tagore about courage, Einstein about wonder, Rumi about love. Each AI luminary is built from their own
