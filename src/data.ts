@@ -199,6 +199,22 @@ export const LUMINARIES: Luminary[] = [
 export const byId = (id: string) => LUMINARIES.find((l) => l.id === id)!
 
 /** Lifetime and the works each luminary is grounded in (shown as HUD readouts). */
+/** Lifespans for the lifeline (traditional dates; `approx` where history is uncertain). */
+export const LIFESPAN: Record<string, { from: number; to: number; approx?: boolean }> = {
+  tagore: { from: 1861, to: 1941 },
+  einstein: { from: 1879, to: 1955 },
+  buddha: { from: -563, to: -483, approx: true },
+  rumi: { from: 1207, to: 1273 },
+  vivekananda: { from: 1863, to: 1902 },
+  curie: { from: 1867, to: 1934 },
+  teresa: { from: 1910, to: 1997 },
+  aurelius: { from: 121, to: 180 },
+  laotzu: { from: -600, to: -500, approx: true },
+  nazrul: { from: 1899, to: 1976 },
+  ramakrishna: { from: 1836, to: 1886 },
+  shahjalal: { from: 1271, to: 1346 },
+}
+
 export const META: Record<string, { era: string; corpus: string }> = {
   tagore: { era: '1861 to 1941', corpus: 'Gitanjali, Gora, 2,000+ songs' },
   einstein: { era: '1879 to 1955', corpus: 'Relativity papers, letters, essays' },
