@@ -579,11 +579,13 @@ main,
   bottom: 0;
   right: -6vw;
   width: 66vw;
-  z-index: 0;
+  /* no z-index here: a stacking context would cut the orb off from the page backdrop and break the screen blend */
 }
 .lumen {
   position: absolute;
   inset: 0;
+  /* the canvas clears to black; screen-blending the (masked) layer makes black vanish into the nebula behind it */
+  mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
 }
@@ -591,7 +593,6 @@ main,
   display: block;
   width: 100% !important;
   height: 100% !important;
-  mix-blend-mode: screen;
 }
 .orb-fallback {
   background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent-hi) 60%, transparent) 0 12%, color-mix(in srgb, var(--accent) 30%, transparent) 30%, transparent 55%);
