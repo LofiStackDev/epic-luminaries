@@ -92,7 +92,7 @@ export function Demo() {
     <section className="section demo" id="demo" ref={near.ref}>
       <div className="section-head center">
         <p className="kicker mono">Live demo</p>
-        <Decode text="Ask a question. Watch a mind answer." />
+        <Decode text="Ask a question. Watch a mind answer" />
         <p>
           Choose a luminary and a question. The hologram listens, thinks, then answers out loud in their manner. You
           can also speak your question.

@@ -26,7 +26,7 @@ export function SantaEvent() {
             <i>·</i>
             <span className="xmas-status">{EV.status}</span>
           </p>
-          <Decode as="h2" className="xmas-title" text="Santa is on the line." />
+          <Decode as="h2" className="xmas-title" text="Santa is on the line" />
           <p className="xmas-lede">{EV.lede}</p>
 
           <ul className="xmas-facts" aria-label="The call">

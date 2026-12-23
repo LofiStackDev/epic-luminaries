@@ -19,7 +19,7 @@
   isolation: isolate;
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.4),
-    0 40px 120px -40px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 40px 100px -40px rgba(0, 0, 0, 0.7),
     inset 0 1px 0 rgba(255, 241, 200, 0.12);
 }
 .xmas-stage::before {
@@ -39,8 +39,7 @@
   right: 8%;
   top: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent-hi), transparent);
-  box-shadow: 0 0 18px var(--glow);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-hi) 60%, transparent), transparent);
   pointer-events: none;
 }
 .xmas-bg {
@@ -182,8 +181,7 @@
   background: rgba(10, 14, 28, 0.55);
   backdrop-filter: blur(6px);
   font-family: var(--serif);
-  font-style: italic;
-  font-size: 1rem;
+  font-size: 1.04rem;
   color: var(--text);
 }
 .xmas-cta {
@@ -238,7 +236,7 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 200, 130, 0.55), transparent);
   filter: blur(18px);
-  animation: xmas-flicker 5s ease-in-out infinite;
+  opacity: 0.9;
 }
 @keyframes xmas-flicker {
   0%,
@@ -366,8 +364,7 @@
 .xmas-quote {
   margin-top: 8px;
   font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.02rem;
+  font-size: 1.06rem;
   line-height: 1.35;
   color: var(--text);
 }
@@ -467,7 +464,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .xmas-snow span,
-  .xmas-glow,
   .xmas-bars i {
     animation: none;
   }

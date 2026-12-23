@@ -181,7 +181,7 @@ export function Capabilities() {
     <section className="section caps" id="capabilities">
       <div className="section-head">
         <p className="kicker mono">What you can do</p>
-        <Decode text="Built for real conversations." />
+        <Decode text="Built for real conversations" />
         <p>Talk, read, remember and keep the people you love close. Everything an Epic Luminaries account includes.</p>
       </div>
       <ul className="bento">
@@ -234,7 +234,7 @@ export function Conversation() {
       <div className="convo-grid">
         <div className="convo-copy">
           <p className="kicker mono">A conversation</p>
-          <Decode text="Ask Rumi about love." />
+          <Decode text="Ask Rumi about love" />
           <p>
             Luminaries do not recite quotes. They answer you, in the images and rhythm of their own work, and follow the
             conversation where you take it.
@@ -312,7 +312,7 @@ export function Principles() {
       <div className="principles-grid">
         <div className="principles-head">
           <p className="kicker mono">Our principles</p>
-          <Decode text="Built with reverence." />
+          <Decode text="Built with reverence" />
           <p>Bringing great minds back into conversation is a responsibility. These rules shape every luminary.</p>
         </div>
         <ul className="principle-list">
@@ -361,7 +361,7 @@ export function Memorial() {
         </Tilt>
         <div className="memorial-copy">
           <p className="kicker mono">Memorial Corner</p>
-          <Decode text="Keep the voices you miss a little closer." />
+          <Decode text="Keep the voices you miss a little closer" />
           <p>
             Create a private memorial of someone you have lost from a photo, a few memories and, if you like, voice
             recordings. Sage adds voice memorials and room for up to five souls.
@@ -388,7 +388,7 @@ export function Pricing() {
     <section className="section" id="pricing">
       <div className="section-head center">
         <p className="kicker mono">Pricing</p>
-        <Decode text="Free to begin. Less than a coffee to go further." />
+        <Decode text="Free to begin. Less than a coffee to go further" />
       </div>
       <div className="billing" role="group" aria-label="Billing period">
         <button type="button" className={!yearly ? 'is-on' : ''} aria-pressed={!yearly} onClick={() => setYearly(false)}>
@@ -457,7 +457,7 @@ export function Faq() {
       <div className="faq-grid">
         <div className="section-head">
           <p className="kicker mono">FAQ</p>
-          <Decode text="Before you begin." />
+          <Decode text="Before you begin" />
           <p>
             Still need help? Read the <a href={LINKS.help}>help page</a> or reach the team through{' '}
             <a href={LINKS.maker}>LofiStack</a>.
@@ -515,7 +515,7 @@ export function Footer() {
             <img src={LOGO} alt="" width="32" height="32" />
             <span>Epic Luminaries</span>
           </a>
-          <p>Wisdom without borders, presented with reverence.</p>
+          <p>Wisdom without borders, presented with reverence</p>
           <p className="footer-maker">
             A product of <a href={LINKS.maker}>LofiStack</a>
           </p>

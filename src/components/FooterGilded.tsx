@@ -101,7 +101,7 @@ export function FooterGilded() {
         </div>
 
         <div className="gfoot-info">
-          <p className="gfoot-tag">Wisdom without borders, presented with reverence.</p>
+          <p className="gfoot-tag">Wisdom without borders, presented with reverence</p>
           <a href={LINKS.app} className="btn btn-primary btn-sm">
             Start a free conversation
           </a>

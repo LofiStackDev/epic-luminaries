@@ -74,12 +74,12 @@ export function Hero() {
             <span className="live-dot" aria-hidden="true" />
             Voice calls with 45 luminaries
           </p>
-          <h1 className="display reveal" aria-label="History’s greatest minds, in conversation with you.">
+          <h1 className="display reveal" aria-label="History’s greatest minds, in conversation with you">
             <span className="l1">
               <Words text="History’s greatest minds," on={booted} offset={2} />
             </span>{' '}
             <em>
-              <Words text="in conversation with you." on={booted} offset={5} />
+              <Words text="in conversation with you" on={booted} offset={5} />
             </em>
           </h1>
           <p className="lede">

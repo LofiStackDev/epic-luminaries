@@ -153,7 +153,7 @@ export function Pantheon() {
     >
       <div className="section-head">
         <p className="kicker mono">The pantheon</p>
-        <Decode text="Find the mind you need." />
+        <Decode text="Find the mind you need" />
         <p>All 45 saints, scientists, poets and leaders from across 2,500 years. Drag the ring or use your arrow keys, and filter by what you want to explore.</p>
       </div>
 

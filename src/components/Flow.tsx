@@ -133,7 +133,7 @@ export function Flow() {
     <section className="section flow2" id="how">
       <div className="section-head">
         <p className="kicker mono">How it works</p>
-        <Decode text="From your question to their voice." />
+        <Decode text="From your question to their voice" />
         <p>Every conversation moves through the same five steps, whether you speak or type. Select a step to see it.</p>
       </div>
 
