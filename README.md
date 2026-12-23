@@ -18,7 +18,7 @@ The edition is picked at runtime from the hostname (`aurora` or `gradient` in th
 - **Particle portrait** (`src/three/HoloPortrait.tsx`): each luminary is rebuilt from about 24k particles that morph between faces, with a scan band, a voice ripple and a thinking swirl. It powers the live demo.
 - **Voice engine** (`src/voice.ts`): browser speech synthesis with word-by-word captions, plus an optional microphone level (asked for only after an explicit click and explanation). A shared level signal drives every visual.
 - **Pantheon** (`src/components/Pantheon.tsx`): a 3D CSS carousel you can drag, use with the keyboard, or leave to drift.
-- Sections: hero, values, live demo, how it works (scroll-lit), capabilities (spotlight bento), Pantheon, conversation, principles, Memorial Corner, pricing, FAQ, final call, footer.
+- Sections: hero, values, live demo, how it works (interactive step console), capabilities (spotlight bento), Pantheon with luminary codex, conversation, principles, Memorial Corner, pricing, FAQ, final call, footer.
 
 All business facts (plans, prices, features, FAQ, links) come from the current Epic Luminaries site, About page and Help page. The demo and conversation answers are clearly labelled written samples, not live AI output.
 
@@ -42,8 +42,4 @@ Stack: Vite, React 19, TypeScript, three.js (lazy-loaded chunk), Motion, Lenis.
 
 ## Deploy (Vercel)
 
-Both editions are Vercel projects connected to this repository's `main` branch, with framework preset **Vite**, build command `npm run build`, output `dist`. No environment variables are needed. Every push to `main` redeploys both.
-
-- Project `epic-luminaries` serves the Gilded edition.
-- Project `epic-luminaries-aurora` serves the Aurora edition (its hostname switches the theme).
-- Project `epic-luminaries-gradient` serves the Gradient edition.
+Import the repository into Vercel. The framework preset is **Vite** (from `vercel.json`), the build command is `npm run build` and the output is `dist`. No environment variables are needed. A normal domain shows the **Gilded** edition. See [HANDOFF.md](HANDOFF.md) for the full hosting guide, including the domain-specific values to update and the pre-launch checklist.
