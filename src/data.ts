@@ -276,7 +276,7 @@ export const LINKS = {
 /* ------------------------------------------------------------------ */
 export const SANTA_EVENT = {
   on: true,
-  url: 'https://santa.epicluminaries.online/chat/santa',
+  url: 'https://santa.epicluminaries.online/',
   tag: 'Christmas special',
   status: 'Santa is taking calls from Christmas Eve',
   lede: 'Knock on Santa’s door for two free minutes. Talk out loud or type, in your own language, then meet the 45 luminaries who stay on the line all year.',
