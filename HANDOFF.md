@@ -1,6 +1,6 @@
 # Handoff: Epic Luminaries website
 
-Everything the new owner needs to host and maintain this site. It is live at https://epicluminaries.vercel.app (the **Gilded** edition), Vercel project `epicluminaries` in the Lofistack team.
+Everything the new owner needs to host and maintain this site. It is live at https://www.epicluminaries.online (the **Gilded** edition; `epicluminaries.online` redirects there), Vercel project `epicluminaries` in the Lofistack team.
 
 ## 1. What this is
 
@@ -29,11 +29,11 @@ The codebase holds three looks. The **hostname** picks one:
 | `aurora` | Aurora: blue and violet |
 | `gradient` | Gradient: dark gold gradient, no stars |
 
-So a normal domain such as `epicluminaries.com` or `epicluminaries.vercel.app` shows **Gilded**. To preview another look on any deployment, add `?theme=aurora` or `?theme=gradient` to the URL. The selection logic lives in `src/theme.ts` and in the inline script at the top of `index.html`.
+So a normal domain such as `www.epicluminaries.online` shows **Gilded**. To preview another look on any deployment, add `?theme=aurora` or `?theme=gradient` to the URL. The selection logic lives in `src/theme.ts` and in the inline script at the top of `index.html`.
 
-## 3. After you choose the final domain
+## 3. The domain
 
-Replace `https://epicluminaries.vercel.app` with your domain in these places:
+If the domain ever changes, replace `https://www.epicluminaries.online` in these places:
 - `index.html`: the `canonical` link, `og:url`, and the JSON-LD `url`
 - `public/sitemap.xml`
 - `public/robots.txt` (the sitemap line)

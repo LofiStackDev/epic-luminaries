@@ -6,7 +6,7 @@ Three art directions ship from this one codebase:
 
 | Edition | Where | Look |
 |---|---|---|
-| Gilded | https://epicluminaries.vercel.app (default) | Brand gold leaf on midnight, warm nebula gradient |
+| Gilded | https://www.epicluminaries.online (default) | Brand gold leaf on midnight, warm nebula gradient |
 | Aurora | add `?theme=aurora` | Electric blue and violet on deep navy, cool nebula gradient |
 | Gradient | add `?theme=gradient` | Gilded content on a dark living gradient in the logo colours (gold, bronze, umber on black), no starfield |
 
