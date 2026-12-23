@@ -390,6 +390,10 @@
   }
 }
 @media (max-width: 980px) {
+  /* keep the menu text aligned with the other items; dot follows the words */
+  .nav-links a.nav-event .live-dot {
+    order: 1;
+  }
   .xmas {
     padding: 24px 0 72px;
   }
