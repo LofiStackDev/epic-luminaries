@@ -2603,6 +2603,9 @@ main,
   padding-top: 52vh;
   text-shadow: 0 2px 24px var(--bg);
 }
+.final-copy .btn {
+  text-shadow: none;
+}
 .final-copy p {
   margin-top: 16px;
   color: var(--text-2);
@@ -3262,23 +3265,17 @@ main,
 .gfoot-powered {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  gap: 8px;
   color: var(--text-2);
   font-size: 0.85rem;
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
+  transition: color 0.3s;
 }
 .gfoot-powered strong {
   color: var(--accent-hi);
   font-weight: 600;
 }
 .gfoot-powered:hover {
-  border-color: var(--accent);
+  color: var(--text);
 }
 .gfoot-top-btn {
   display: grid;
