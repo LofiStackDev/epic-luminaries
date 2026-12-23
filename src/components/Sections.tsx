@@ -9,6 +9,7 @@ import {
   LOGO,
   LUMINARIES,
   PLANS,
+  SANTA_EVENT,
   PROMISES,
   VALUES,
   byId,
@@ -44,6 +45,12 @@ export function Nav() {
           <span>Epic Luminaries</span>
         </a>
         <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Main">
+          {SANTA_EVENT.on && (
+            <a href="#santa" className="nav-event" onClick={() => setOpen(false)}>
+              <span className="live-dot" aria-hidden="true" />
+              Talk to Santa
+            </a>
+          )}
           {links.map(([href, label]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>
               {label}

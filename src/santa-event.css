@@ -1,0 +1,476 @@
+/* =================================================================
+   Seasonal event: Talk to Santa (see SANTA_EVENT in data.ts)
+   ================================================================= */
+.xmas {
+  padding: 56px 0 96px;
+}
+.xmas-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 48px;
+  align-items: center;
+  min-height: 660px;
+  padding: 72px 72px 72px 64px;
+  border-radius: 30px;
+  border: 1px solid var(--line-2);
+  background: #070b16;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 40px 120px -40px color-mix(in srgb, var(--accent) 35%, transparent),
+    inset 0 1px 0 rgba(255, 241, 200, 0.12);
+}
+.xmas-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 50% 60% at 78% 58%, rgba(255, 176, 92, 0.2), transparent 70%),
+    linear-gradient(90deg, rgba(5, 6, 12, 0.95) 0%, rgba(5, 7, 16, 0.78) 42%, rgba(8, 14, 32, 0.3) 100%),
+    linear-gradient(0deg, rgba(5, 5, 10, 0.85) 0%, transparent 45%);
+}
+.xmas-stage::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-hi), transparent);
+  box-shadow: 0 0 18px var(--glow);
+  pointer-events: none;
+}
+.xmas-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.xmas-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+  opacity: 0.85;
+  transform: scale(1.06);
+  transition: transform 2.4s var(--ease);
+}
+.xmas.is-in .xmas-bg img {
+  transform: scale(1);
+}
+
+/* snowfall: three tiled dot layers drifting at different speeds */
+.xmas-snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-snow span {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: -100%;
+  height: 200%;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff 1.2px, transparent 2px),
+    radial-gradient(circle at 46% 62%, #fff 1px, transparent 1.8px),
+    radial-gradient(circle at 78% 34%, #fff 1.4px, transparent 2.2px),
+    radial-gradient(circle at 63% 88%, #fff 0.9px, transparent 1.6px),
+    radial-gradient(circle at 28% 76%, #fff 1.1px, transparent 1.9px);
+  background-size: 220px 220px;
+  opacity: 0.55;
+  animation: xmas-snow 26s linear infinite;
+}
+.xmas-snow span:nth-child(2) {
+  background-size: 340px 340px;
+  opacity: 0.35;
+  filter: blur(0.6px);
+  animation-duration: 40s;
+  animation-delay: -12s;
+}
+.xmas-snow span:nth-child(3) {
+  background-size: 140px 140px;
+  opacity: 0.25;
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+@keyframes xmas-snow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-40px, 50%, 0);
+  }
+}
+
+/* copy */
+.xmas-copy {
+  position: relative;
+  max-width: 560px;
+  container-type: inline-size;
+}
+.xmas-tag {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.xmas-tag::before {
+  display: none;
+}
+.xmas-tag i {
+  font-style: normal;
+  color: var(--muted);
+}
+.xmas-title {
+  white-space: nowrap;
+  font-weight: 600;
+  /* one line at every width: sized to the copy column */
+  font-size: min(4rem, 11cqi);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.xmas-lede {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-2);
+  max-width: 50ch;
+}
+.xmas-facts {
+  display: flex;
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.xmas-facts li {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 16px 0;
+}
+.xmas-facts li + li {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.xmas-facts b {
+  font-family: var(--engrave);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: var(--accent-hi);
+}
+.xmas-facts .mono {
+  color: var(--text-2);
+  font-size: 0.66rem;
+}
+.xmas-asks {
+  margin-top: 24px;
+}
+.xmas-asks ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.xmas-asks li {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(10, 14, 28, 0.55);
+  backdrop-filter: blur(6px);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text);
+}
+.xmas-cta {
+  margin-top: 32px;
+  gap: 18px;
+}
+.xmas-btn {
+  height: 56px;
+  padding: 0 30px;
+  font-size: 1rem;
+}
+.xmas-type {
+  padding: 0;
+}
+.xmas-type span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+.xmas-type:hover span {
+  transform: translateX(4px);
+}
+.xmas-note {
+  margin-top: 22px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 54ch;
+}
+
+/* the door: Santa waving out of a lit arch */
+.xmas-door {
+  position: relative;
+  justify-self: center;
+  width: min(420px, 100%);
+}
+.xmas-arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 24px 24px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 72%, rgba(255, 196, 120, 0.62), rgba(196, 104, 40, 0.28) 48%, transparent 78%),
+    linear-gradient(180deg, #0c1328 0%, #1a1420 60%, #2a1a14 100%);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--accent-hi) 70%, transparent),
+    0 0 0 8px rgba(8, 10, 20, 0.55),
+    0 0 0 9px var(--line-2),
+    0 30px 90px -20px rgba(255, 170, 80, 0.45);
+}
+.xmas-glow {
+  position: absolute;
+  inset: 12% 10% -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 200, 130, 0.55), transparent);
+  filter: blur(18px);
+  animation: xmas-flicker 5s ease-in-out infinite;
+}
+@keyframes xmas-flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  45% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.75;
+  }
+}
+.xmas-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: inherit;
+  border: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+  pointer-events: none;
+}
+.xmas-santa {
+  position: absolute;
+  left: -15%;
+  bottom: 0;
+  width: 128%;
+  height: auto;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+  transform: translateY(14px);
+  opacity: 0;
+  transition:
+    transform 1.2s var(--ease) 0.15s,
+    opacity 0.9s var(--ease) 0.15s;
+}
+.xmas.is-in .xmas-santa {
+  transform: translateY(0);
+  opacity: 1;
+}
+.xmas-sill {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: -8px;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f8e4ab, #b8862b);
+  box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.7);
+}
+
+/* caller card */
+.xmas-caller {
+  position: absolute;
+  left: -72px;
+  bottom: 6px;
+  display: grid;
+  gap: 4px;
+  width: 270px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(9, 11, 22, 0.82);
+  backdrop-filter: blur(14px);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.3s;
+}
+.xmas-caller:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-2);
+}
+.xmas-caller-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-hi);
+  font-size: 0.62rem;
+}
+.xmas-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.xmas-bars i {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent-hi);
+  transform-origin: bottom;
+  animation: xmas-bar 1.1s ease-in-out infinite;
+}
+.xmas-bars i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.xmas-bars i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+.xmas-bars i:nth-child(4) {
+  animation-delay: -0.15s;
+}
+.xmas-bars i:nth-child(5) {
+  animation-delay: -0.45s;
+}
+@keyframes xmas-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.xmas-name {
+  margin-top: 6px;
+  font-size: 1.2rem;
+}
+.xmas-epithet {
+  font-size: 0.86rem;
+  color: var(--text-2);
+}
+.xmas-quote {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+/* menu link */
+.nav-links a.nav-event {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-hi);
+}
+
+@media (max-width: 1180px) {
+  .xmas-stage {
+    padding: 56px 48px;
+    gap: 36px;
+  }
+  .xmas-caller {
+    left: -36px;
+  }
+}
+@media (max-width: 980px) {
+  .xmas {
+    padding: 24px 0 72px;
+  }
+  .xmas-stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 44px 28px 40px;
+    gap: 44px;
+  }
+  .xmas-stage::before {
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 80%, rgba(255, 176, 92, 0.18), transparent 70%),
+      linear-gradient(180deg, rgba(5, 6, 12, 0.9) 0%, rgba(5, 7, 16, 0.7) 55%, rgba(5, 5, 10, 0.88) 100%);
+  }
+  .xmas-copy {
+    justify-self: center;
+    width: 100%;
+    max-width: 600px;
+  }
+  .xmas-door {
+    order: -1;
+    width: min(320px, 78%);
+    margin-top: 12px;
+  }
+  .xmas-caller {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .xmas-tag i {
+    display: none;
+  }
+  .xmas-status {
+    flex-basis: 100%;
+  }
+  .xmas-stage {
+    padding: 36px 20px 32px;
+    border-radius: 24px;
+  }
+  .xmas-facts li {
+    padding-right: 10px;
+  }
+  .xmas-facts li + li {
+    padding-left: 12px;
+  }
+  .xmas-facts b {
+    font-size: 1.12rem;
+  }
+  .xmas-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .xmas-cta .magnetic,
+  .xmas-btn {
+    width: 100%;
+  }
+  .xmas-type {
+    justify-content: center;
+  }
+  .xmas-asks,
+  .xmas-note {
+    text-align: center;
+  }
+  .xmas-asks ul {
+    justify-content: center;
+  }
+  .xmas-note {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow span,
+  .xmas-glow,
+  .xmas-bars i {
+    animation: none;
+  }
+  .xmas-santa,
+  .xmas-bg img {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}

@@ -6,6 +6,7 @@ import './styles.css'
 import { Demo } from './components/Demo'
 import { Hero } from './components/Hero'
 import { Pantheon } from './components/Pantheon'
+import { SantaEvent } from './components/SantaEvent'
 import { Flow } from './components/Flow'
 import { FooterGilded } from './components/FooterGilded'
 import { THEME } from './theme'
@@ -54,6 +55,7 @@ function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <SantaEvent />
         <Values />
         <Demo />
         <Flow />

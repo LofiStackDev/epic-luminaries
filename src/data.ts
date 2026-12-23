@@ -270,6 +270,29 @@ export const LINKS = {
 }
 
 /* ------------------------------------------------------------------ */
+/* Seasonal event: Talk to Santa (santa.epicluminaries.online).        */
+/* Set `on` to false after the season to hide the section and the     */
+/* menu link. Copy mirrors the Santa site itself.                      */
+/* ------------------------------------------------------------------ */
+export const SANTA_EVENT = {
+  on: true,
+  url: 'https://santa.epicluminaries.online/chat/santa',
+  tag: 'Christmas special',
+  status: 'Santa is taking calls from Christmas Eve',
+  lede: 'Knock on Santa’s door for two free minutes. Talk out loud or type, in your own language, then meet the 45 luminaries who stay on the line all year.',
+  facts: [
+    { k: '2 min', v: 'Free to start' },
+    { k: '+2 min', v: 'Free with your email' },
+    { k: 'Any', v: 'Language you speak' },
+  ],
+  asks: ['What are your reindeer’s names?', 'How do you visit every home in one night?', 'Who was the real St. Nicholas?'],
+  role: 'Guest luminary · North Pole',
+  epithet: 'Keeper of the Nice List',
+  quote: 'Ask me about the elves, the reindeer or the wish at the top of your list.',
+  note: 'Santa is an AI character made by Epic Luminaries and never asks for personal details. Grown-ups, please stay close to little ones.',
+}
+
+/* ------------------------------------------------------------------ */
 /* Live demo: sample questions, answered in each luminary's manner.    */
 /* These are written samples for the preview, not live AI output.      */
 /* ------------------------------------------------------------------ */
