@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://epic-luminaries.vercel.app/sitemap.xml
+Sitemap: https://epicluminaries.vercel.app/sitemap.xml

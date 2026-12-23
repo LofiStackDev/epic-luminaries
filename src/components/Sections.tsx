@@ -499,7 +499,7 @@ export function FinalCall() {
 
 /* ---------------- Footer ---------------- */
 export function Footer() {
-  const other = THEME === 'aurora' ? { href: 'https://epic-luminaries.vercel.app', label: 'Gilded' } : { href: 'https://epic-luminaries-aurora.vercel.app', label: 'Aurora' }
+  const other = THEME === 'aurora' ? { href: '/?theme=gilded', label: 'Gilded' } : { href: '/?theme=aurora', label: 'Aurora' }
   return (
     <footer className="footer">
       <div className="footer-inner">

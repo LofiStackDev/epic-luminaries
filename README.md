@@ -4,11 +4,11 @@ Marketing site for [Epic Luminaries](https://epic-luminaries.asktechguy.com/): v
 
 Three art directions ship from this one codebase:
 
-| Edition | Live URL | Look |
+| Edition | Where | Look |
 |---|---|---|
-| Gilded | https://epic-luminaries.vercel.app | Brand gold leaf on midnight, warm nebula gradient |
-| Aurora | https://epic-luminaries-aurora.vercel.app | Electric blue and violet on deep navy, cool nebula gradient |
-| Gradient | https://epic-luminaries-gradient.vercel.app | Gilded content on a dark living gradient in the logo colours (gold, bronze, umber on black), no starfield |
+| Gilded | https://epicluminaries.vercel.app (default) | Brand gold leaf on midnight, warm nebula gradient |
+| Aurora | add `?theme=aurora` | Electric blue and violet on deep navy, cool nebula gradient |
+| Gradient | add `?theme=gradient` | Gilded content on a dark living gradient in the logo colours (gold, bronze, umber on black), no starfield |
 
 The edition is picked at runtime from the hostname (`aurora` or `gradient` in the host), or forced with `?theme=gilded` / `?theme=aurora` / `?theme=gradient`. See [DESIGN.md](DESIGN.md) for the research, tokens and motion system.
 

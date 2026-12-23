@@ -1,8 +1,8 @@
 /**
  * Three art directions share one codebase:
- *  - "gilded": the brand's gold leaf on midnight (epic-luminaries.vercel.app)
- *  - "aurora": electric blue and violet on deep navy (epic-luminaries-aurora.vercel.app)
- *  - "gradient": Gilded, set on a slow living gradient instead of a starfield (epic-luminaries-gradient.vercel.app)
+ *  - "gilded": the brand's gold leaf on midnight (the default)
+ *  - "aurora": electric blue and violet on deep navy (?theme=aurora)
+ *  - "gradient": Gilded, set on a slow living gradient instead of a starfield (?theme=gradient)
  * The theme comes from ?theme=, else the hostname. index.html sets
  * data-theme before first paint so there is no flash.
  */

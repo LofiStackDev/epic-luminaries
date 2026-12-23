@@ -26,12 +26,12 @@ Nothing else is claimed: no testimonials, statistics, logos or integrations exis
 Dribbble, Behance and Pinterest blocked automated access, so they are not cited.
 
 ## Colour
-Gilded (default, `epic-luminaries.vercel.app`)
+Gilded (default)
 - Background `#05050A` with the brand's warm nebula gradient, surfaces `#0B0A10` / `#12111A`
 - Accent gold `#D4A84B`, highlight `#F0D48A`, deep `#8A6A22`; cool counter-light `#8F7BFF` (3D only)
 - Text `#F5F0E6`, secondary `#CFC6B4`, muted `#A1977F`, borders gold at 18% / 35%
 
-Aurora (`epic-luminaries-aurora.vercel.app`)
+Aurora (`?theme=aurora`)
 - Background `#04050D` with a violet/blue nebula gradient, surfaces `#0A0C1A` / `#101329`
 - Accent electric blue `#5B6CFF`, cyan `#3FE0FF`, violet `#B46CFF`; gold `#E2BE6A` kept for the logo only
 - Text `#EEF1FF`, secondary `#C3C8E6`, muted `#8A90B5`, borders blue at 18% / 35%
